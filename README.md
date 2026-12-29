@@ -9,6 +9,7 @@
 - **Generatori:** anziano, descrittori, carta, tema, evento e pettegolezzo casuali, elenco dei residenti con ricerca.
 - **Regole:** esiti delle carte, FAQ e regole opzionali.
 - **Home:** timer delle medicine e cartella clinica.
+- **Impostazioni:** regole, schermo sempre acceso, cancellazione di tutti i dati, About e Licenze.
 
 Funziona offline e si può installare. Non ha un server: i dati restano nel browser del dispositivo. Cancellando i dati del sito si perde la scheda, quindi conviene esportarla.
 
@@ -25,7 +26,7 @@ Aprire `index.html` con un doppio clic non funziona: il browser non carica modul
 
 ## Versione
 
-La versione mostrata in Home, "Impostazioni", ha il formato `AAAAMMGGHHMM` e si trova in `js/versione.js`. La aggiorna un hook di git a ogni commit. Dopo un clone va attivato una volta:
+La versione mostrata in "Impostazioni", "About", ha il formato `AAAAMMGGHHMM` e si trova in `js/versione.js`. La aggiorna un hook di git a ogni commit. Dopo un clone va attivato una volta:
 
 ```sh
 git config core.hooksPath .githooks
@@ -52,6 +53,7 @@ js/regole.js             contatori ed esiti delle carte
 js/mazzo.js              mazzo e rimescolata
 js/prova.js              schermata Prova
 js/pagine.js             Home, Generatori, Regole
+js/impostazioni.js       schermo acceso e cancellazione dei dati
 js/generatori.js         estrazioni casuali e ricerca
 js/stato.js              salvataggio della scheda
 js/versione.js           versione, scritta dall'hook di git
@@ -83,3 +85,5 @@ Dove il manuale non è chiaro o è in contraddizione, l'app si comporta così:
 ## Crediti
 
 Green Oaks è un gioco di Roberto de Lula, pubblicato da Fumble srls. Questa app è un aiuto al gioco, creata da [cellicom](https://linktr.ee/cellicom). Parte dei contenuti deriva dall'app companion originale, di cui codice e grafica non sono stati riusati.
+
+Le immagini `img/carta-*.jpg` riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. La richiesta di autorizzazione è in corso.

@@ -2,6 +2,7 @@ import * as regole from './regole.js';
 import { VUOTA, pulisci, carica, salva } from './stato.js';
 import { avviaPagine } from './pagine.js';
 import { avviaProva } from './prova.js';
+import { avviaImpostazioni } from './impostazioni.js';
 
 const $ = (selettore) => document.querySelector(selettore);
 const modulo = $('#modulo');
@@ -77,12 +78,9 @@ $('#risolvi').addEventListener('click', () => { pennichella.close(); aggiorna(re
 $('#annulla').addEventListener('click', () => pennichella.close());
 
 // La foto si riduce prima di salvarla: localStorage tiene pochi MB.
-$('#scegli-foto').addEventListener('change', async ({ target }) => {
-  const [file] = target.files;
-  target.value = '';
-  if (!file) return;
+async function impostaFoto(origine) {
   try {
-    const immagine = await createImageBitmap(file);
+    const immagine = await createImageBitmap(await origine);
     const scala = Math.min(1, 480 / Math.max(immagine.width, immagine.height));
     const tela = document.createElement('canvas');
     tela.width = Math.round(immagine.width * scala);
@@ -92,7 +90,25 @@ $('#scegli-foto').addEventListener('change', async ({ target }) => {
   } catch {
     avvisa('Immagine non leggibile.');
   }
+}
+
+$('#apri-avatar').addEventListener('click', () => $('#avatar').showModal());
+$('#da-file').addEventListener('click', () => { $('#avatar').close(); $('#scegli-foto').click(); });
+$('#da-esempi').addEventListener('click', () => { $('#avatar').close(); $('#esempi').showModal(); });
+$('#scegli-foto').addEventListener('change', ({ target }) => {
+  const [file] = target.files;
+  target.value = '';
+  if (file) impostaFoto(file);
 });
+for (const b of document.querySelectorAll('[data-avatar]')) {
+  b.addEventListener('click', () => {
+    $('#esempi').close();
+    impostaFoto(fetch(b.querySelector('img').getAttribute('src')).then((r) => {
+      if (!r.ok) throw new Error(r.status);
+      return r.blob();
+    }));
+  });
+}
 
 $('#esporta').addEventListener('click', () => {
   const link = document.createElement('a');
@@ -125,8 +141,10 @@ function naviga() {
   const id = pagine.some((p) => p.id === voluta) ? voluta : 'home';
   for (const p of pagine) p.hidden = p.id !== id;
   scrollTo(0, 0);
+  // Le Regole stanno dentro le Impostazioni.
+  const voce = id === 'regole' ? 'impostazioni' : id;
   for (const a of document.querySelectorAll('nav a')) {
-    if (a.hash === `#${id}`) a.setAttribute('aria-current', 'page');
+    if (a.hash === `#${voce}`) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
 }
@@ -139,6 +157,7 @@ function usaComeScheda(campi) {
 
 const prova = avviaProva(() => scheda, aggiorna);
 avviaPagine(usaComeScheda);
+avviaImpostazioni();
 addEventListener('hashchange', naviga);
 naviga();
 disegna();

@@ -1,6 +1,6 @@
 // Funzioni pure dei generatori. `caso` è sostituibile nei test.
 export const SEMI = ['denari', 'coppe', 'bastoni', 'spade'];
-const VALORI = ['Asso', 'Due', 'Tre', 'Quattro', 'Cinque', 'Sei', 'Sette', 'Fante', 'Cavallo', 'Re'];
+const VALORI = ['Asso', 'Due', 'Tre', 'Quattro', 'Cinque', 'Sei', 'Sette', 'Donna', 'Cavallo', 'Re'];
 const CAMPI = ['nome', 'soprannome', 'cognome', 'ex', 'pensione', 'hobby', 'descrizione'];
 
 export const scegli = (lista, caso = Math.random) => lista[Math.floor(caso() * lista.length)];
@@ -14,7 +14,15 @@ export const anzianoCasuale = (personaggi, caso = Math.random) =>
 // Carte numerate da 0 a 39: dieci per seme.
 export function carta(id) {
   const seme = SEMI[Math.floor(id / 10)];
-  return { seme, valore: (id % 10) + 1, nome: `${VALORI[id % 10]} di ${seme}` };
+  return { id, seme, valore: (id % 10) + 1, nome: `${VALORI[id % 10]} di ${seme}` };
+}
+
+export function immagineCarta({ id, nome }) {
+  const img = new Image(200, 320);
+  img.src = `img/carta-${id}.jpg`;
+  img.alt = nome;
+  img.className = 'carta';
+  return img;
 }
 
 export const cartaCasuale = (caso = Math.random) => carta(Math.floor(caso() * 40));

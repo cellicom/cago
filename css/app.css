@@ -69,7 +69,7 @@ dd { margin: .35rem 0 0; font-weight: 650; }
 
 /* Scheda */
 .profilo { text-align: center; margin-bottom: 1rem; }
-.avatar { position: relative; display: grid; place-items: center; width: 7rem; height: 7rem; margin: 0 auto .6rem; border-radius: 50%; background: var(--tenue); color: var(--blu); border: 4px solid var(--bianco); box-shadow: var(--ombra); cursor: pointer; }
+.avatar { padding: 0; position: relative; display: grid; place-items: center; width: 7rem; height: 7rem; margin: 0 auto .6rem; border-radius: 50%; background: var(--tenue); color: var(--blu); border: 4px solid var(--bianco); box-shadow: var(--ombra); cursor: pointer; }
 .avatar > .icona { width: 3.5rem; height: 3.5rem; }
 .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .distintivo { position: absolute; right: -.25rem; bottom: -.25rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--blu); color: var(--bianco); }
@@ -107,10 +107,7 @@ dd { margin: .35rem 0 0; font-weight: 650; }
 .riquadro { animation: entra .2s ease-out; }
 .riquadro h3 { margin: 0 0 .5rem; }
 .riquadro button { display: flex; width: 100%; margin-top: .6rem; }
-.carta { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 8rem; height: 11rem; margin: .5rem auto 1rem; border: 3px solid currentColor; border-radius: .9rem; font-size: 3.5rem; font-weight: 750; line-height: 1; }
-.carta::after { margin-top: .75rem; font-size: 1rem; text-transform: capitalize; }
-.denari { color: #855f00; } .coppe { color: var(--rosso); } .bastoni { color: #2e6b2e; } .spade { color: #1d4f91; }
-.carta.denari::after { content: "denari"; } .carta.coppe::after { content: "coppe"; } .carta.bastoni::after { content: "bastoni"; } .carta.spade::after { content: "spade"; }
+.carta { display: block; width: 9.5rem; height: auto; margin: .5rem auto 1rem; border-radius: .7rem; box-shadow: 0 2px 10px #0b2c3840; }
 .descrizione::first-letter { text-transform: uppercase; }
 @keyframes entra { from { opacity: 0; transform: translateY(.5rem); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -150,3 +147,13 @@ nav a[aria-current] .icona { background: var(--tenue); }
 .attenzione { display: flex; gap: .75rem; align-items: flex-start; margin: 1rem 0; padding: .85rem; text-align: left; font-size: .9rem; background: #f5c40033; border: 1px solid #f5c400; border-radius: .75rem; }
 .attenzione svg { width: 2rem; height: 2rem; flex: none; }
 .attenzione p { margin: 0; }
+.volti { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+dialog .volti button { margin: 0; padding: 0; min-height: 0; border-radius: 50%; overflow: hidden; background: none; }
+.volti img { display: block; width: 100%; height: auto; }
+dialog button.testo { background: none; color: var(--blu); }
+dialog button.tenue { background: var(--tenue); color: var(--blu); }
+a.riga { align-items: center; gap: .5rem; min-height: 3rem; font-weight: 650; text-decoration: none; }
+.freccia { margin-left: auto; font-size: 1.5rem; color: var(--blu); }
+.pericolo-pieno { background: var(--rosso); }
+.indietro { display: inline-flex; min-height: 2.75rem; align-items: center; margin-bottom: .25rem; color: var(--blu); font-weight: 650; text-decoration: none; }
+#licenze { max-height: 90dvh; }

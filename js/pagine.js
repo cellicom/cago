@@ -114,7 +114,7 @@ export async function avviaPagine(usa) {
     },
     carta: () => {
       const carta = g.cartaCasuale();
-      return riquadro(carta.nome, el('p', String(carta.valore), `carta ${carta.seme}`));
+      return riquadro(carta.nome, g.immagineCarta(carta));
     },
     tema: () => riquadro('Tema casuale', el('p', g.scegli(dati.temi))),
     evento: () => riquadro('Evento casuale', el('p', g.scegli(dati.eventi))),

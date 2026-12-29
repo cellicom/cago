@@ -1,6 +1,6 @@
 import * as regole from './regole.js';
 import { pesca, nuovoMazzo, assiUsciti, caricaMazzo, salvaMazzo } from './mazzo.js';
-import { scegli } from './generatori.js';
+import { scegli, immagineCarta } from './generatori.js';
 
 const $ = (selettore) => document.querySelector(selettore);
 
@@ -67,7 +67,7 @@ export function avviaProva(leggiScheda, aggiorna) {
   function estrai() {
     const { carta, briscole, rimescolato } = estraiCarta();
     const e = regole.esitoCarta(carta, briscole);
-    const righe = [el('p', String(carta.valore), `carta ${carta.seme}`),
+    const righe = [immagineCarta(carta),
       el('p', `${e.briscola ? 'Di briscola' : 'Non di briscola'}: ${e.successo ? 'successo' : 'fallimento'}.`)];
     if (e.spocchia) righe.push(el('p', `Spocchia +${e.spocchia}.`));
     if (e.fastidio) righe.push(el('p', `Fastidio +${e.fastidio}.`));
