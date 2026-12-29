@@ -16,7 +16,7 @@ const FILE = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILE.map((f) => new Request(f, { cache: 'no-cache' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
@@ -27,7 +27,8 @@ self.addEventListener('fetch', (e) => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const risposta = await fetch(request);
+      // Si chiede sempre al server se il file è cambiato: la cache del browser da sola tiene i vecchi.
+      const risposta = await fetch(request, { cache: 'no-cache' });
       if (risposta.ok) e.waitUntil(cache.put(request, risposta.clone()));
       return risposta;
     } catch (errore) {
