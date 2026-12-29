@@ -45,7 +45,7 @@
     "descrizione": "prestante aiuto infermiere, caduto vittima di un attacco di vampiri. ora esile e scheletrico è stato spostato ai piani più tetri."
   },
   {
-    "nome": "elena",
+    "nome": "elena", "sesso": "f",
     "cognome": "durshnikova",
     "soprannome": "donnamoderna",
     "ex": "spia",
@@ -63,7 +63,7 @@
     "descrizione": "studioso di ipnosi, passa la sua vita alla ricerca scientifica delle possibilità di controllare la mente umana, finché un giorno scopre che la scienza non serve a niente e che c’è un solo modo per conquistare le menti e i cuori degli esseri umani, ed è una canzone. volendo ci puoi anche fermare la fine del mondo."
   },
   {
-    "nome": "henrietta",
+    "nome": "henrietta", "sesso": "f",
     "cognome": "brown",
     "soprannome": "titti",
     "ex": "giallista",
@@ -81,7 +81,7 @@
     "descrizione": "fuggito dal laboratorio dove lo hanno usato come cavia e asportato parti del corpo, si dedica all'insegnamento per spronare gli altri a reagire alle avversità della vita senza dimenticare l'educazione da gentiluomo della sua infanzia"
   },
   {
-    "nome": "kathrine",
+    "nome": "kathrine", "sesso": "f",
     "cognome": "bright",
     "soprannome": "madama",
     "ex": "escort",
@@ -90,7 +90,7 @@
     "descrizione": "escort per vocazione e necessità economica, decide di conoscere tutti i papponi della città,lavorando un po’ alla volta per tutti, per scoprire i loro segreti, diventa poliziotta nella buoncostume per farlo arrestare tutti e costruirsi il più grande racket di prostituzione della città."
   },
   {
-    "nome": "rosina",
+    "nome": "rosina", "sesso": "f",
     "cognome": "montagalli",
     "soprannome": "baffo",
     "ex": "fenomeno da baraccone",
@@ -114,7 +114,7 @@
     "ex": "cavia da laboratorio",
     "pensione": "scienziato",
     "hobby": "cartomanzia",
-    "descrizione": "quando si dice testare su se stessi, ecco guglielmo, lui sa parlare con tutto ciò che ha un circuito elettrico. vuoi sapere che fa la luisa in cucina? chiedilo al microonde!"
+    "descrizione": "quando si dice testare su se stessi, lui sa parlare con tutto ciò che ha un circuito elettrico. vuoi sapere che fa la luisa in cucina? chiedilo al microonde!"
   },
   {
     "nome": "piero",
@@ -189,7 +189,7 @@
     "descrizione": "amante della bella musica classica (anni 60), ha sempre combattuto per la diffusione libera delle idee e della verità, come quella per cui elvis è ancora vivo. tuttavia col tempo è diventato sempre più simile al suo eroe senza volerlo, al punto che la gente lo scambiava per “il re”."
   },
   {
-    "nome": "monarca",
+    "nome": "monarca", "sesso": "f",
     "cognome": "estate",
     "soprannome": "mona",
     "ex": "ammazzavampiri",
@@ -216,7 +216,7 @@
     "descrizione": "hipster fumacanne, ha viaggiato nel tempo per recuperare la discografia degli abba in cassetta, da ascoltare col suo walkman giallo. il suo sogno è molestare la bionda degli abba"
   },
   {
-    "nome": "adalinda",
+    "nome": "adalinda", "sesso": "f",
     "cognome": "fultone",
     "soprannome": "ventosa",
     "ex": "creatura mistica",
@@ -225,7 +225,7 @@
     "descrizione": "ursula della disney, galante ma moolto invecchiata, con il seno cadente e 3 girelli diversi per trascinare sè stessa e i propri tentacoli. usa il proprio 'fascino' come arma"
   },
   {
-    "nome": "ermenegilda",
+    "nome": "ermenegilda", "sesso": "f",
     "cognome": "vaccari",
     "soprannome": "gilda",
     "ex": "ammazzavampiri",
@@ -234,7 +234,7 @@
     "descrizione": "vecchia camionista che ha girato l’europa, ora si diletta a prevedere il futuro dei compagni con le carte rubate alla zingara cloris brosca"
   },
   {
-    "nome": "cesira",
+    "nome": "cesira", "sesso": "f",
     "cognome": "balerini",
     "soprannome": "la perpetua",
     "ex": "legione straniera",
@@ -342,7 +342,7 @@
     "descrizione": "sono tornato indietro nel tempo con una missione ma non me la ricordo più, ma ho scoperto di essere molto bravo con il legno e che ho una mira che fa schifo."
   },
   {
-    "nome": "suor",
+    "nome": "suor", "sesso": "f",
     "cognome": "presa",
     "soprannome": "headshot",
     "ex": "cultista",
@@ -360,7 +360,7 @@
     "descrizione": "ha lavorato per anni in una clinica privata, testando le sue teorie mediche poco ortodosse su pazienti e tirocinanti. pure nella vita privata ha sempre sentito l'impulso di tagliare e ricucire le cose."
   },
   {
-    "nome": "mary",
+    "nome": "mary", "sesso": "f",
     "cognome": "strip",
     "soprannome": "4 dosi",
     "ex": "creatura mistica",
@@ -450,7 +450,7 @@
     "descrizione": "non ha mai vinto una partita ma si è sempre impegnato al massimo"
   },
   {
-    "nome": "lenor",
+    "nome": "lenor", "sesso": "f",
     "cognome": "kalimnos",
     "soprannome": "athena",
     "ex": "mentalista",

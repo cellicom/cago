@@ -10,6 +10,21 @@ test('il mazzo casuale va da asso di denari a re di spade', () => {
   assert.equal(g.cartaCasuale(() => 0.999).nome, 'Re di spade');
 });
 
+test('il ritratto segue il sesso del nome', () => {
+  assert.match(g.anzianoCasuale([{ nome: 'elena', sesso: 'f' }], () => 0).avatar, /avatar-4/);
+  assert.match(g.anzianoCasuale([{ nome: 'piero' }], () => 0.999).avatar, /avatar-3/);
+});
+
+test('tratti e descrizione vengono dallo stesso residente, con nome dello stesso sesso', () => {
+  const p = leggi('personaggi');
+  for (let i = 0; i < 300; i++) {
+    const a = g.anzianoCasuale(p);
+    const storia = p.find((x) => ['soprannome', 'ex', 'pensione', 'hobby', 'descrizione'].every((k) => x[k] === a[k]));
+    assert.ok(storia);
+    assert.ok(p.some((x) => x.nome === a.nome && x.sesso === storia.sesso));
+  }
+});
+
 test('cerca filtra per nome e tratti', () => {
   const p = leggi('personaggi');
   assert.equal(g.cerca(p, '').length, p.length);

@@ -16,7 +16,16 @@ function riquadro(titolo, ...contenuto) {
   return box;
 }
 
-const tratti = (p) => el('p', `Ex ${p.ex}, ${p.pensione} in pensione, con l'hobby di ${p.hobby}.`);
+// Stesse righe etichetta/valore di Home e Scheda.
+function tratti(p) {
+  const box = el('div', '', 'tratti');
+  for (const [etichetta, valore] of [['Ex', p.ex], ['Pensione', p.pensione], ['Hobby', p.hobby]]) {
+    const riga = el('span');
+    riga.append(el('b', etichetta), el('strong', valore));
+    box.append(riga);
+  }
+  return box;
+}
 
 function residente(p, usa) {
   const bottone = el('button', 'Usa come mia scheda');
@@ -24,8 +33,16 @@ function residente(p, usa) {
   bottone.addEventListener('click', () => usa({
     nome: g.maiuscole(p.nome), soprannome: g.maiuscole(p.soprannome), cognome: g.maiuscole(p.cognome),
     ex: p.ex, pensione: p.pensione, hobby: p.hobby,
-  }));
-  return riquadro(`${g.maiuscole(p.nome)} "${g.maiuscole(p.soprannome)}" ${g.maiuscole(p.cognome)}`, tratti(p), el('p', p.descrizione, 'descrizione'), bottone);
+  }, p.avatar));
+  const ritratto = [];
+  if (p.avatar) {
+    const img = new Image(160, 160);
+    img.src = p.avatar;
+    img.alt = 'Ritratto';
+    img.className = 'ritratto';
+    ritratto.push(img);
+  }
+  return riquadro(`${g.maiuscole(p.nome)} "${g.maiuscole(p.soprannome)}" ${g.maiuscole(p.cognome)}`, ...ritratto, tratti(p), el('p', p.descrizione, 'descrizione'), bottone);
 }
 
 // "[testo|chiave]" diventa un pulsante che apre la voce collegata.

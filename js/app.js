@@ -98,6 +98,11 @@ async function impostaFoto(origine) {
   }
 }
 
+const scarica = (src) => fetch(src).then((r) => {
+  if (!r.ok) throw new Error(r.status);
+  return r.blob();
+});
+
 $('#apri-avatar').addEventListener('click', () => $('#avatar').showModal());
 $('#da-file').addEventListener('click', () => { $('#avatar').close(); $('#scegli-foto').click(); });
 $('#da-esempi').addEventListener('click', () => { $('#avatar').close(); $('#esempi').showModal(); });
@@ -109,10 +114,7 @@ $('#scegli-foto').addEventListener('change', ({ target }) => {
 for (const b of document.querySelectorAll('[data-avatar]')) {
   b.addEventListener('click', () => {
     $('#esempi').close();
-    impostaFoto(fetch(b.querySelector('img').getAttribute('src')).then((r) => {
-      if (!r.ok) throw new Error(r.status);
-      return r.blob();
-    }));
+    impostaFoto(scarica(b.querySelector('img').getAttribute('src')));
   });
 }
 
@@ -154,11 +156,12 @@ function naviga() {
     else a.removeAttribute('aria-current');
   }
 }
-async function usaComeScheda(campi) {
+async function usaComeScheda(campi, avatar) {
   const vuota = Object.keys(VUOTA).every((k) => scheda[k] === VUOTA[k]);
   if (!vuota && !await conferma('Sostituire tutta la scheda attuale, note e foto comprese?')) return;
   aggiorna({ ...VUOTA, ...campi });
   location.hash = '#scheda';
+  if (avatar) await impostaFoto(scarica(avatar));
 }
 
 const prova = avviaProva(() => scheda, aggiorna);

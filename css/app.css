@@ -189,3 +189,4 @@ a.riga { align-items: center; gap: .5rem; min-height: 3rem; font-weight: 650; te
 dialog .scelte .si { background: #1e7a34; color: var(--bianco); }
 dialog .scelte .no { background: var(--rosso); color: var(--bianco); }
 #testo-conferma { margin-top: 0; font-size: 1.1rem; font-weight: 650; text-align: center; }
+.ritratto { display: block; width: 10rem; height: 10rem; margin: .5rem auto 1rem; border-radius: 50%; object-fit: cover; box-shadow: var(--ombra); }
