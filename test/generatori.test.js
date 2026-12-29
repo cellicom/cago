@@ -12,7 +12,7 @@ test('il mazzo casuale va da asso di denari a re di spade', () => {
 
 test('il ritratto segue il sesso del nome', () => {
   assert.match(g.anzianoCasuale([{ nome: 'elena', sesso: 'f' }], () => 0).avatar, /avatar-4/);
-  assert.match(g.anzianoCasuale([{ nome: 'piero' }], () => 0.999).avatar, /avatar-3/);
+  assert.match(g.anzianoCasuale([{ nome: 'piero' }], () => 0.999).avatar, /avatar-9/);
 });
 
 test('tratti e descrizione vengono dallo stesso residente, con nome dello stesso sesso', () => {

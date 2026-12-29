@@ -36,6 +36,9 @@ export function avviaProva(leggiScheda, aggiorna) {
 
   function disegna() {
     const s = leggiScheda();
+    if (!inCorso && annullabile && annullabile.dopo !== firma()) annullabile = null;
+    $('#annulla-prova').hidden = !annullabile || inCorso;
+    $('#nuova-prova').hidden = !$('#esito').firstChild;
     for (const r of document.querySelectorAll('[name=briscola]')) r.checked = r.value === mazzo.briscola;
     $('#stato-carte').textContent = mazzo.carte.length;
     $('#stato-assi').textContent = `${assiUsciti(mazzo)}/4`;
@@ -55,12 +58,47 @@ export function avviaProva(leggiScheda, aggiorna) {
 
   const applica = ({ scheda, pennichella }) => aggiorna(scheda, pennichella);
 
-  // Estrae, usando la briscola di prima dell'eventuale rimescolata.
-  function estraiCarta() {
-    const briscole = [mazzo.briscola, $('[name=aiuto-seme]:checked').value];
+  const aiutoScelto = () => $('[name=aiuto-seme]:checked').value;
+
+  function scegliAiuto(seme) {
+    $(`[name=aiuto-seme][value="${seme}"]`).checked = true;
+    mostraAiuto();
+  }
+
+  // Estrae, usando la briscola di prima dell'eventuale rimescolata. Il seme in più vale una volta sola.
+  function estraiCarta(aiuto = aiutoScelto()) {
+    const briscole = [mazzo.briscola, aiuto];
+    scegliAiuto('');
     const estratta = pesca(mazzo);
     cambiaMazzo(estratta.mazzo);
-    return { ...estratta, briscole };
+    return { ...estratta, briscole, aiuto };
+  }
+
+  // 2. Si può annullare l'ultima prova, finché scheda e mazzo non cambiano da un'altra parte.
+  const GIOCO = ['fastidio', 'spocchia', 'scenate', 'scenata', 'pettegolezzo', 'necrologio', 'sagge'];
+  let annullabile = null;
+  let inCorso = false;
+  const gioco = () => Object.fromEntries(GIOCO.map((k) => [k, leggiScheda()[k]]));
+  const firma = () => JSON.stringify([gioco(), mazzo]);
+
+  function inizia() {
+    inCorso = true;
+    annullabile = { scheda: gioco(), mazzo, aiuto: aiutoScelto() };
+  }
+
+  function chiudi() {
+    inCorso = false;
+    if (annullabile) annullabile.dopo = firma();
+    disegna();
+  }
+
+  function annulla() {
+    const { scheda, mazzo: prima, aiuto } = annullabile;
+    annullabile = null;
+    $('#esito').replaceChildren();
+    cambiaMazzo(prima);
+    scegliAiuto(aiuto);
+    aggiorna({ ...leggiScheda(), ...scheda });
   }
 
   const verdetto = (successo, testo) => el('p', testo, `verdetto ${successo ? 'successo' : 'fallimento'}`);
@@ -80,8 +118,8 @@ export function avviaProva(leggiScheda, aggiorna) {
     applica(regole.faiScenata(leggiScheda()));
   }
 
-  function estrai() {
-    const { carta, briscole, rimescolato } = estraiCarta();
+  function estrai(seme) {
+    const { carta, briscole, rimescolato, aiuto } = estraiCarta(seme);
     const e = regole.esitoCarta(carta, briscole);
     const righe = [immagineCarta(carta),
       verdetto(e.successo, `${e.briscola ? 'Di briscola' : 'Non di briscola'}: ${e.successo ? 'successo' : 'fallimento'}.`)];
@@ -107,7 +145,7 @@ export function avviaProva(leggiScheda, aggiorna) {
     if (e.riestrai) {
       righe.push(bottone('Mi lamento ed estraggo di nuovo', (b) => {
         b.disabled = true;
-        if (mazzo.briscola) estrai();
+        if (mazzo.briscola) estrai(aiuto);
         else b.after(el('p', 'Prima scegli la briscola.'));
       }));
     }
@@ -135,21 +173,31 @@ export function avviaProva(leggiScheda, aggiorna) {
     }
   }
 
-  $('#estrai').addEventListener('click', estrai);
-  $('#estrai-senza').addEventListener('click', () => {
+  const prova = (id, azione) => $(id).addEventListener('click', () => { inizia(); azione(); chiudi(); });
+  prova('#estrai', () => estrai());
+  prova('#estrai-senza', () => {
     const { scheda, pennichella } = regole.aumentaFastidio(leggiScheda(), 2);
     $('#esito').replaceChildren();
     aggiorna(scheda, pennichella);
     // Se scatta la Pennichella, l'Anziano dorme e non fa la prova.
     if (!pennichella) estrai();
   });
-  $('#scenata-subito').addEventListener('click', () => {
+  prova('#scenata-subito', () => {
     mostra('Scenata!', verdetto(true, 'Successo automatico.'), el('p', 'Senza estrarre. Descrivila a dovere.'));
     applica(regole.faiScenata(leggiScheda()));
   });
-  $('#aiuta').addEventListener('click', () => {
+  prova('#aiuta', () => {
     mostra('Aiuto', el('p', 'Fastidio +1. Puoi scegliere un seme in più per chi estrae. Poi segna il Fastidio o la Spocchia che la sua carta indica.'));
     applica(regole.aumentaFastidio(leggiScheda(), 1));
+  });
+  // I pulsanti dentro l'esito fanno parte della stessa prova.
+  $('#esito').addEventListener('click', (e) => { if (e.target.closest('button')) inCorso = true; }, true);
+  $('#esito').addEventListener('click', (e) => { if (e.target.closest('button')) chiudi(); });
+  $('#annulla-prova').addEventListener('click', annulla);
+  // Torna su senza estrarre: prima si sceglie seme in più e tipo di estrazione.
+  $('#nuova-prova').addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: 'smooth' });
+    $('#estrai').focus({ preventScroll: true });
   });
   $('#rimescola').addEventListener('click', async () => {
     if (await conferma('Rimettere tutte le carte nel mazzo?')) cambiaMazzo(nuovoMazzo(mazzo.briscola));
@@ -189,8 +237,7 @@ export function avviaProva(leggiScheda, aggiorna) {
   return {
     disegna,
     apriPennichella() {
-      $('[name=aiuto-seme][value=""]').checked = true;
-      mostraAiuto();
+      scegliAiuto('');
       $('#esito-pennichella').replaceChildren();
       disegna();
       if (!finestra.open) finestra.showModal();

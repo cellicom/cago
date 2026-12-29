@@ -9,14 +9,14 @@ export const maiuscole = (testo) => testo.replace(/(^|\s)\p{L}/gu, (l) => l.toUp
 
 // Ogni campo viene da un residente diverso, come nell'app originale.
 // La descrizione racconta soprannome e tratti del suo residente: restano insieme.
-// Si mescolano il nome (stesso sesso) e il cognome. Ritratti: 1-3 uomini, 4-6 donne.
+// Si mescolano il nome (stesso sesso) e il cognome. Ritratti: 1-3 e 7-9 uomini, 4-6 e 10-12 donne.
 export function anzianoCasuale(personaggi, caso = Math.random) {
   const storia = scegli(personaggi, caso);
   const { nome } = scegli(personaggi.filter((p) => p.sesso === storia.sesso), caso);
   const { cognome } = scegli(personaggi, caso);
-  const volti = storia.sesso === 'f' ? [4, 5, 6] : [1, 2, 3];
+  const volti = storia.sesso === 'f' ? [4, 5, 6, 10, 11, 12] : [1, 2, 3, 7, 8, 9];
   const campi = Object.fromEntries(CAMPI.map((k) => [k, storia[k]]));
-  return { ...campi, nome, cognome, avatar: `img/avatar-${scegli(volti, caso)}.jpg` };
+  return { ...campi, nome, cognome, avatar: `img/avatar/avatar-${scegli(volti, caso)}.jpg` };
 }
 
 // Carte numerate da 0 a 39: dieci per seme.
@@ -27,7 +27,7 @@ export function carta(id) {
 
 export function immagineCarta({ id, nome }) {
   const img = new Image(200, 320);
-  img.src = `img/carta-${id}.jpg`;
+  img.src = `img/carte/carta-${id}.jpg`;
   img.alt = nome;
   img.className = 'carta';
   return img;

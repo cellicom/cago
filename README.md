@@ -86,4 +86,4 @@ Dove il manuale non è chiaro o è in contraddizione, l'app si comporta così:
 
 Green Oaks è un gioco di Roberto de Lula, pubblicato da Fumble srls. Questa app è un aiuto al gioco, creata da [cellicom](https://linktr.ee/cellicom). Parte dei contenuti deriva dall'app companion originale, di cui codice e grafica non sono stati riusati.
 
-Le immagini `img/carta-*.jpg` riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. La richiesta di autorizzazione è in corso.
+Le immagini `img/carte/carta-*.jpg` riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. La richiesta di autorizzazione è in corso.

@@ -8,8 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="C.A.G.O.">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="img/icona.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="img/icona-192.png">
+  <link rel="icon" href="img/icone/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="img/icone/icona-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="img/icone/apple-touch-icon.png">
   <link rel="stylesheet" href="css/app.css">
   <script type="module" src="js/app.js"></script>
 </head>
@@ -27,6 +28,9 @@
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.500" r="3.500"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.01"/></symbol>
     <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 7 2 8 2 8H4s2-1 2-8M10 21h4"/></symbol>
+    <symbol id="i-esporta" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-importa" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-nuova" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 11v6M9 14h6"/></symbol>
     <symbol id="i-ingranaggio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.2 9.9L21.9 10.4L21.9 13.6L19.2 14.1L18.6 15.6L20.1 17.9L17.9 20.1L15.6 18.6L14.1 19.2L13.6 21.9L10.4 21.9L9.9 19.2L8.4 18.6L6.1 20.1L3.9 17.9L5.4 15.6L4.8 14.1L2.1 13.6L2.1 10.4L4.8 9.9L5.4 8.4L3.9 6.1L6.1 3.9L8.4 5.4L9.9 4.8L10.4 2.1L13.6 2.1L14.1 4.8L15.6 5.4L17.9 3.9L20.1 6.1L18.6 8.4z"/></symbol>
   </svg>
 
@@ -45,6 +49,11 @@
   <main>
     <section id="home" hidden>
       <h2 class="solo-lettore">Home</h2>
+      <div id="home-vuota" class="card eroe" hidden>
+        <p class="etichetta">Non hai ancora un Anziano</p>
+        <button type="button" id="crea-anziano">Crea il tuo Anziano</button>
+        <button type="button" id="genera-anziano">Generane uno</button>
+      </div>
       <a class="card eroe riepilogo" href="#scheda">
         <span class="chi">
           <img id="foto-home" alt="" hidden>
@@ -64,6 +73,7 @@
         <span id="home-stati" class="etichetta"></span>
       </a>
 
+      <div id="cartella">
       <h3>Cartella clinica</h3>
       <dl class="griglia">
         <div class="card"><dt>Ultimo ricovero</dt><dd data-cartella="ricovero"></dd></div>
@@ -71,6 +81,7 @@
         <div class="card"><dt>Contatto di emergenza</dt><dd data-cartella="contatto"></dd></div>
         <div class="card"><dt>Ricette del medico</dt><dd data-cartella="ricette"></dd></div>
       </dl>
+      </div>
 
       <button type="button" id="installa" class="largo" hidden>Installa l'app</button>
     </section>
@@ -102,17 +113,17 @@
         <fieldset class="card" data-contatore="fastidio">
           <legend>Fastidio</legend>
           <span class="caselle"></span>
-          <label class="interruttore">Scenata!<input type="checkbox" role="switch" name="scenata"></label><button type="button" id="fai-scenata" class="largo tenue">Fai la Scenata</button>
+          <div class="azioni"><label class="interruttore">Scenata!<input type="checkbox" role="switch" name="scenata"></label><button type="button" id="fai-scenata" class="largo tenue">Fai la Scenata</button></div>
         </fieldset>
         <fieldset class="card" data-contatore="spocchia">
           <legend>Spocchia</legend>
           <span class="caselle"></span>
-          <label class="interruttore">Pettegolezzo!<input type="checkbox" role="switch" name="pettegolezzo"></label><button type="button" id="usa-pettegolezzo" class="largo tenue">Usa il Pettegolezzo</button>
+          <div class="azioni"><label class="interruttore">Pettegolezzo!<input type="checkbox" role="switch" name="pettegolezzo"></label><button type="button" id="usa-pettegolezzo" class="largo tenue">Usa il Pettegolezzo</button></div>
         </fieldset>
         <fieldset class="card" data-contatore="scenate">
-          <legend>Scenate fatte</legend>
+          <legend>Scenate</legend>
           <span class="caselle"></span>
-          <label class="interruttore">Necrologio<input type="checkbox" role="switch" name="necrologio"></label><label class="interruttore">Parole Sagge<input type="checkbox" role="switch" name="sagge"></label>
+          <div class="azioni"><label class="interruttore">Necrologio<input type="checkbox" role="switch" name="necrologio"></label><label class="interruttore">Parole Sagge<input type="checkbox" role="switch" name="sagge"></label></div>
         </fieldset>
         </div>
 
@@ -134,37 +145,38 @@
 
       <p id="avviso" role="alert" hidden></p>
       <div class="terzine">
-        <button type="button" id="esporta" class="testo">Esporta</button>
-        <label class="bottone testo">Importa <input type="file" id="importa" accept=".json,application/json" class="nascosto"></label>
-        <button type="button" id="nuova" class="testo pericolo">Nuova scheda</button>
+        <button type="button" id="esporta" class="tenue"><svg class="icona" aria-hidden="true"><use href="#i-esporta"/></svg>Esporta</button>
+        <label class="bottone tenue"><svg class="icona" aria-hidden="true"><use href="#i-importa"/></svg>Importa <input type="file" id="importa" accept=".json,application/json" class="nascosto"></label>
+        <button type="button" id="nuova" class="tenue pericolo"><svg class="icona" aria-hidden="true"><use href="#i-nuova"/></svg>Nuova</button>
       </div>
     </section>
 
     <section id="prova" hidden>
       <h2 class="solo-lettore">Prova</h2>
+      <a class="aiuto-regole" href="#regole" aria-label="Regole" title="Regole">?</a>
       <fieldset id="briscola" class="card">
         <legend>Briscola</legend>
         <div class="semi">
-          <label class="seme"><input type="radio" name="briscola" value="denari"><span><img src="img/seme-denari.png" alt="Denari" width="56" height="56"></span></label>
-          <label class="seme"><input type="radio" name="briscola" value="coppe"><span><img src="img/seme-coppe.png" alt="Coppe" width="56" height="56"></span></label>
-          <label class="seme"><input type="radio" name="briscola" value="bastoni"><span><img src="img/seme-bastoni.png" alt="Bastoni" width="56" height="56"></span></label>
-          <label class="seme"><input type="radio" name="briscola" value="spade"><span><img src="img/seme-spade.png" alt="Spade" width="56" height="56"></span></label>
+          <label class="seme"><input type="radio" name="briscola" value="denari"><span><img src="img/semi/seme-denari.png" alt="Denari" width="56" height="56"></span></label>
+          <label class="seme"><input type="radio" name="briscola" value="coppe"><span><img src="img/semi/seme-coppe.png" alt="Coppe" width="56" height="56"></span></label>
+          <label class="seme"><input type="radio" name="briscola" value="bastoni"><span><img src="img/semi/seme-bastoni.png" alt="Bastoni" width="56" height="56"></span></label>
+          <label class="seme"><input type="radio" name="briscola" value="spade"><span><img src="img/semi/seme-spade.png" alt="Spade" width="56" height="56"></span></label>
         </div>
         <p id="titolo-aiuto">Seme in più (aiuto)</p>
         <details id="aiuto-seme">
           <summary aria-describedby="titolo-aiuto"><span id="aiuto-scelto"></span></summary>
           <div role="radiogroup" aria-labelledby="titolo-aiuto">
           <label><input type="radio" name="aiuto-seme" value="" checked><span><svg class="vuoto" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Nessuno</span></label>
-          <label><input type="radio" name="aiuto-seme" value="denari"><span><img src="img/seme-denari.png" alt="" width="36" height="36">Denari</span></label>
-          <label><input type="radio" name="aiuto-seme" value="coppe"><span><img src="img/seme-coppe.png" alt="" width="36" height="36">Coppe</span></label>
-          <label><input type="radio" name="aiuto-seme" value="bastoni"><span><img src="img/seme-bastoni.png" alt="" width="36" height="36">Bastoni</span></label>
-          <label><input type="radio" name="aiuto-seme" value="spade"><span><img src="img/seme-spade.png" alt="" width="36" height="36">Spade</span></label>
+          <label><input type="radio" name="aiuto-seme" value="denari"><span><img src="img/semi/seme-denari.png" alt="" width="36" height="36">Denari</span></label>
+          <label><input type="radio" name="aiuto-seme" value="coppe"><span><img src="img/semi/seme-coppe.png" alt="" width="36" height="36">Coppe</span></label>
+          <label><input type="radio" name="aiuto-seme" value="bastoni"><span><img src="img/semi/seme-bastoni.png" alt="" width="36" height="36">Bastoni</span></label>
+          <label><input type="radio" name="aiuto-seme" value="spade"><span><img src="img/semi/seme-spade.png" alt="" width="36" height="36">Spade</span></label>
           </div>
         </details>
       </fieldset>
-      <dl class="griglia stato">
-        <div class="card"><dt>Carte nel mazzo</dt><dd id="stato-carte"></dd></div>
-        <div class="card"><dt>Assi usciti</dt><dd id="stato-assi"></dd></div>
+      <dl class="stato">
+        <div class="card"><dt>Carte</dt><dd id="stato-carte"></dd></div>
+        <div class="card"><dt>Assi</dt><dd id="stato-assi"></dd></div>
         <div class="card"><dt>Fastidio</dt><dd id="stato-fastidio"></dd></div>
         <div class="card"><dt>Spocchia</dt><dd id="stato-spocchia"></dd></div>
       </dl>
@@ -176,7 +188,9 @@
       </div>
       <button type="button" id="scenata-subito" class="largo tenue">Scenata: successo automatico</button>
       <div id="esito" aria-live="polite"></div>
-      <button type="button" id="rimescola" class="largo testo">Rimescola il mazzo</button>
+      <button type="button" id="nuova-prova" class="largo" hidden>↑ Nuova prova</button>
+      <button type="button" id="annulla-prova" class="largo tenue" hidden>↶ Annulla l'ultima prova</button>
+      <button type="button" id="rimescola" class="largo testo pericolo">Rimescola il mazzo</button>
     </section>
 
     <section id="generatori" hidden>
@@ -231,7 +245,7 @@
 
     <section id="regole" hidden>
       <h2 class="solo-lettore">Regole</h2>
-      <a class="indietro" href="#impostazioni">‹ Impostazioni</a>
+      <a class="indietro" id="ritorno" href="#impostazioni">‹ Impostazioni</a>
       <div class="segmenti" role="radiogroup" aria-label="Sezione">
         <label><input type="radio" name="vista-regole" data-mostra="1" checked><span>Carte</span></label>
         <label><input type="radio" name="vista-regole" data-mostra="2"><span>FAQ</span></label>
@@ -290,12 +304,18 @@
   <dialog id="esempi" aria-labelledby="titolo-esempi">
     <h2 id="titolo-esempi">Scegli un volto</h2>
     <div class="volti">
-      <button type="button" data-avatar="1"><img src="img/avatar-1.jpg" alt="Anziano 1" width="400" height="400" loading="lazy"></button>
-      <button type="button" data-avatar="2"><img src="img/avatar-2.jpg" alt="Anziano 2" width="400" height="400" loading="lazy"></button>
-      <button type="button" data-avatar="3"><img src="img/avatar-3.jpg" alt="Anziano 3" width="400" height="400" loading="lazy"></button>
-      <button type="button" data-avatar="4"><img src="img/avatar-4.jpg" alt="Anziana 1" width="400" height="400" loading="lazy"></button>
-      <button type="button" data-avatar="5"><img src="img/avatar-5.jpg" alt="Anziana 2" width="400" height="400" loading="lazy"></button>
-      <button type="button" data-avatar="6"><img src="img/avatar-6.jpg" alt="Anziana 3" width="400" height="400" loading="lazy"></button>
+      <button type="button" data-avatar="1"><img src="img/avatar/avatar-1.jpg" alt="Anziano 1" width="400" height="400" loading="lazy"></button>
+      <button type="button" data-avatar="2"><img src="img/avatar/avatar-2.jpg" alt="Anziano 2" width="400" height="400" loading="lazy"></button>
+      <button type="button" data-avatar="3"><img src="img/avatar/avatar-3.jpg" alt="Anziano 3" width="400" height="400" loading="lazy"></button>
+      <button type="button" data-avatar="7"><img src="img/avatar/avatar-7.jpg" alt="Anziano 4" width="400" height="400" loading="lazy"></button>
+      <button type="button" data-avatar="8"><img src="img/avatar/avatar-8.jpg" alt="Anziano 5" width="400" height="400" loading="lazy"></button>
+      <button type="button" data-avatar="9"><img src="img/avatar/avatar-9.jpg" alt="Anziano 6" width="400" height="400" loading="lazy"></button>
+      <button type="button" data-avatar="4"><img src="img/avatar/avatar-4.jpg" alt="Anziana 1" width="400" height="400" loading="lazy"></button>
+      <button type="button" data-avatar="5"><img src="img/avatar/avatar-5.jpg" alt="Anziana 2" width="400" height="400" loading="lazy"></button>
+      <button type="button" data-avatar="6"><img src="img/avatar/avatar-6.jpg" alt="Anziana 3" width="400" height="400" loading="lazy"></button>
+      <button type="button" data-avatar="10"><img src="img/avatar/avatar-10.jpg" alt="Anziana 4" width="400" height="400" loading="lazy"></button>
+      <button type="button" data-avatar="11"><img src="img/avatar/avatar-11.jpg" alt="Anziana 5" width="400" height="400" loading="lazy"></button>
+      <button type="button" data-avatar="12"><img src="img/avatar/avatar-12.jpg" alt="Anziana 6" width="400" height="400" loading="lazy"></button>
     </div>
     <form method="dialog"><button class="testo">Annulla</button></form>
   </dialog>
@@ -308,7 +328,7 @@
 
   <dialog id="about" aria-labelledby="titolo-about">
     <h2 id="titolo-about">About</h2>
-    <img src="img/icona.svg" alt="" width="72" height="72">
+    <img src="img/icone/icona-192.png" alt="" width="72" height="72">
     <p class="nome-app">C.A.G.O.</p>
     <p>Companion Aggiornato per Green Oaks</p>
     <p class="nota">v. <span id="versione"></span></p>

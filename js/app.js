@@ -36,6 +36,11 @@ function disegna() {
     img.hidden = !scheda.foto;
     if (scheda.foto) img.src = scheda.foto;
   }
+  const senzaAnziano = ['nome', 'soprannome', 'cognome', 'ex', 'pensione', 'hobby'].every((k) => !scheda[k]);
+  $('#home-vuota').hidden = !senzaAnziano;
+  $('#cartella').hidden = senzaAnziano;
+  $('#home').classList.toggle('vuota', senzaAnziano);
+  $('.riepilogo').hidden = senzaAnziano;
   $('#fai-scenata').disabled = !scheda.scenata;
   $('#usa-pettegolezzo').disabled = !scheda.pettegolezzo;
   prova.disegna();
@@ -143,14 +148,21 @@ $('#nuova').addEventListener('click', async () => {
   if (await conferma('Cancellare la scheda attuale?')) aggiorna({ ...VUOTA });
 });
 
+let pagina = '';
 function naviga() {
   const voluta = location.hash.slice(1);
   const pagine = [...document.querySelectorAll('main > section')];
   const id = pagine.some((p) => p.id === voluta) ? voluta : 'home';
   for (const p of pagine) p.hidden = p.id !== id;
   scrollTo(0, 0);
-  // Le Regole stanno dentro le Impostazioni.
-  const voce = id === 'regole' ? 'impostazioni' : id;
+  // Le Regole stanno dentro le Impostazioni, ma da Prova si torna a Prova.
+  if (id === 'regole' && pagina !== 'regole') {
+    const daProva = pagina === 'prova';
+    $('#ritorno').hash = daProva ? '#prova' : '#impostazioni';
+    $('#ritorno').textContent = daProva ? '‹ Prova' : '‹ Impostazioni';
+  }
+  pagina = id;
+  const voce = id === 'regole' ? $('#ritorno').hash.slice(1) : id;
   for (const a of document.querySelectorAll('nav a')) {
     if (a.hash === `#${voce}`) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -163,6 +175,17 @@ async function usaComeScheda(campi, avatar) {
   location.hash = '#scheda';
   if (avatar) await impostaFoto(scarica(avatar));
 }
+
+$('#crea-anziano').addEventListener('click', () => {
+  $('[name=vista-scheda][data-mostra="2"]').checked = true;
+  location.hash = '#scheda';
+});
+$('#genera-anziano').addEventListener('click', () => {
+  $('[name=vista-genera][data-mostra="1"]').checked = true;
+  location.hash = '#generatori';
+  // Dopo il cambio pagina, così il risultato resta in vista.
+  setTimeout(() => $('[data-genera=anziano]').click());
+});
 
 const prova = avviaProva(() => scheda, aggiorna);
 avviaPagine(usaComeScheda);

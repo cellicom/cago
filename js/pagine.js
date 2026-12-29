@@ -77,6 +77,22 @@ function elenco(righe) {
   return ul;
 }
 
+// Nelle Regole: successo in verde, fallimento in rosso, le altre parole chiave in grassetto.
+const CHIAVI = /\b(successo|fallimento|spocchia|fastidio|scenat[ae]|pettegolezz[oi]|parole sagge|necrologio|briscola|pennichella|sproloquio|lamentarsi|lamenta|lamento)\b/gi;
+
+function evidenzia(radice) {
+  const cammino = document.createTreeWalker(radice, NodeFilter.SHOW_TEXT);
+  const testi = [];
+  while (cammino.nextNode()) testi.push(cammino.currentNode);
+  for (const nodo of testi) {
+    if (nodo.parentElement.closest('summary, h2, h3, .segmenti, .indietro')) continue;
+    const pezzi = nodo.data.split(CHIAVI);
+    if (pezzi.length === 1) continue;
+    // Con il gruppo nella regex le parole chiave stanno nelle posizioni dispari.
+    nodo.replaceWith(...pezzi.map((pezzo, i) => (i % 2 ? el('strong', pezzo, `chiave ${pezzo.toLowerCase()}`) : pezzo)));
+  }
+}
+
 async function leggi(nome) {
   const risposta = await fetch(`data/${nome}.json`);
   if (!risposta.ok) throw new Error(nome);
@@ -133,7 +149,12 @@ export async function avviaPagine(usa) {
   $('#cerca').addEventListener('input', mostraResidenti);
   mostraResidenti();
 
-  $('#pettegolezzi').append(...Object.entries(dati.pettegolezzi).map(([tema, righe]) => voce(tema, elenco(righe))));
+  $('#pettegolezzi').append(...Object.entries(dati.pettegolezzi).map(([tema, righe]) => {
+    const d = voce(tema, elenco(righe));
+    d.querySelector('summary').append(el('span', righe.length, 'quante'));
+    return d;
+  }));
   $('#faq').append(...Object.keys(dati.faq).sort().map((k) => voce(k, rispostaFaq(dati.faq[k]))));
   $('#opzionali').append(...Object.entries(dati.opzionali).map(([k, v]) => voce(k, el('p', v))));
+  evidenzia($('#regole'));
 }
