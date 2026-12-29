@@ -17,11 +17,6 @@ test('cerca filtra per nome e tratti', () => {
   assert.ok(g.cerca(p, 'karaoke').every((x) => JSON.stringify(x).includes('karaoke')));
 });
 
-test('formattaTempo', () => {
-  assert.equal(g.formattaTempo(6 * 3600 * 1000), '6:00:00');
-  assert.equal(g.formattaTempo(-5), '0:00:00');
-});
-
 test('dati completi e rimandi FAQ validi', () => {
   for (const p of leggi('personaggi')) {
     for (const k of ['nome', 'soprannome', 'cognome', 'ex', 'pensione', 'hobby', 'descrizione']) assert.equal(typeof p[k], 'string', k);

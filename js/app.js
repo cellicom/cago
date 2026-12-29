@@ -1,3 +1,4 @@
+import { conferma } from './conferma.js';
 import * as regole from './regole.js';
 import { VUOTA, pulisci, carica, salva } from './stato.js';
 import { avviaPagine } from './pagine.js';
@@ -24,9 +25,14 @@ function disegna() {
   for (const gruppo of modulo.querySelectorAll('[data-contatore]')) {
     gruppo.querySelectorAll('.caselle input').forEach((c, i) => { c.checked = i < scheda[gruppo.dataset.contatore]; });
   }
-  $('#riepilogo-nome').textContent = [scheda.nome, scheda.soprannome && `"${scheda.soprannome}"`, scheda.cognome].filter(Boolean).join(' ') || 'Nuovo Anziano';
-  $('#riepilogo-tratti').textContent = [scheda.ex && `Ex ${scheda.ex}`, scheda.pensione && `${scheda.pensione} in pensione`, scheda.hobby].filter(Boolean).join(' · ');
-  for (const img of [$('#foto'), $('#avatar-testata')]) {
+  const nome = [scheda.nome, scheda.soprannome && `"${scheda.soprannome}"`, scheda.cognome].filter(Boolean).join(' ') || 'Nuovo Anziano';
+  $('#riepilogo-nome').textContent = $('#home-nome').textContent = nome;
+  for (const el of document.querySelectorAll('[data-tratto]')) el.textContent = scheda[el.dataset.tratto] || '—';
+  $('#home-fastidio').textContent = `${scheda.fastidio}/${regole.PIENO}`;
+  $('#home-spocchia').textContent = `${scheda.spocchia}/${regole.PIENO}`;
+  $('#home-scenate').textContent = `${scheda.scenate}/${regole.SCENATE_MAX}`;
+  $('#home-stati').textContent = [scheda.scenata && 'Scenata!', scheda.pettegolezzo && 'Pettegolezzo!', scheda.necrologio && 'Necrologio', scheda.sagge && 'Parole Sagge'].filter(Boolean).join(' · ');
+  for (const img of [$('#foto'), $('#avatar-testata'), $('#foto-home')]) {
     img.hidden = !scheda.foto;
     if (scheda.foto) img.src = scheda.foto;
   }
@@ -125,14 +131,14 @@ $('#importa').addEventListener('change', async ({ target }) => {
   try {
     const nuova = pulisci(JSON.parse(await file.text()));
     if (Object.keys(VUOTA).every((k) => nuova[k] === VUOTA[k])) throw new Error('nessun dato');
-    if (confirm('Sostituire la scheda attuale con quella importata?')) aggiorna(nuova);
+    if (await conferma('Sostituire la scheda attuale con quella importata?')) aggiorna(nuova);
   } catch {
     avvisa('File non valido: non è una scheda.');
   }
 });
 
-$('#nuova').addEventListener('click', () => {
-  if (confirm('Cancellare la scheda attuale?')) aggiorna({ ...VUOTA });
+$('#nuova').addEventListener('click', async () => {
+  if (await conferma('Cancellare la scheda attuale?')) aggiorna({ ...VUOTA });
 });
 
 function naviga() {
@@ -148,9 +154,9 @@ function naviga() {
     else a.removeAttribute('aria-current');
   }
 }
-function usaComeScheda(campi) {
+async function usaComeScheda(campi) {
   const vuota = Object.keys(VUOTA).every((k) => scheda[k] === VUOTA[k]);
-  if (!vuota && !confirm('Sostituire tutta la scheda attuale, note e foto comprese?')) return;
+  if (!vuota && !await conferma('Sostituire tutta la scheda attuale, note e foto comprese?')) return;
   aggiorna({ ...VUOTA, ...campi });
   location.hash = '#scheda';
 }

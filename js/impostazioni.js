@@ -1,3 +1,4 @@
+import { conferma } from './conferma.js';
 const PREFISSO = 'villa-pennichella:';
 const CHIAVE_SCHERMO = `${PREFISSO}schermo`;
 
@@ -36,8 +37,8 @@ export function avviaImpostazioni() {
     $('#avviso-schermo').textContent = 'Questo browser non lo supporta.';
   }
 
-  $('#cancella-tutto').addEventListener('click', () => {
-    if (!confirm('Cancellare tutti i dati? Scheda, foto, mazzo, timer e preferenze andranno persi e non si possono recuperare.')) return;
+  $('#cancella-tutto').addEventListener('click', async () => {
+    if (!await conferma('Cancellare tutti i dati? Scheda, foto, mazzo e preferenze andranno persi e non si possono recuperare.')) return;
     try {
       // Solo le chiavi dell'app: l'indirizzo può essere condiviso con altri siti.
       Object.keys(localStorage).filter((k) => k.startsWith(PREFISSO)).forEach((k) => localStorage.removeItem(k));

@@ -27,7 +27,7 @@
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.500" r="3.500"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.01"/></symbol>
     <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 7 2 8 2 8H4s2-1 2-8M10 21h4"/></symbol>
-    <symbol id="i-ingranaggio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+    <symbol id="i-ingranaggio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.2 9.9L21.9 10.4L21.9 13.6L19.2 14.1L18.6 15.6L20.1 17.9L17.9 20.1L15.6 18.6L14.1 19.2L13.6 21.9L10.4 21.9L9.9 19.2L8.4 18.6L6.1 20.1L3.9 17.9L5.4 15.6L4.8 14.1L2.1 13.6L2.1 10.4L4.8 9.9L5.4 8.4L3.9 6.1L6.1 3.9L8.4 5.4L9.9 4.8L10.4 2.1L13.6 2.1L14.1 4.8L15.6 5.4L17.9 3.9L20.1 6.1L18.6 8.4z"/></symbol>
   </svg>
 
   <header>
@@ -45,11 +45,24 @@
   <main>
     <section id="home" hidden>
       <h2 class="solo-lettore">Home</h2>
-      <div class="card eroe">
-        <p class="etichetta">Prossime medicine tra</p>
-        <p id="timer" class="grande" role="timer"></p>
-        <button type="button" id="medicine">Medicine prese</button>
-      </div>
+      <a class="card eroe riepilogo" href="#scheda">
+        <span class="chi">
+          <img id="foto-home" alt="" hidden>
+          <span><strong id="home-nome"></strong></span>
+          <span class="freccia" aria-hidden="true">›</span>
+        </span>
+        <span class="tratti">
+          <span><b>Ex</b> <strong data-tratto="ex"></strong></span>
+          <span><b>Pensione</b> <strong data-tratto="pensione"></strong></span>
+          <span><b>Hobby</b> <strong data-tratto="hobby"></strong></span>
+        </span>
+        <span class="punti">
+          <span>Fastidio <strong id="home-fastidio"></strong></span>
+          <span>Spocchia <strong id="home-spocchia"></strong></span>
+          <span>Scenate <strong id="home-scenate"></strong></span>
+        </span>
+        <span id="home-stati" class="etichetta"></span>
+      </a>
 
       <h3>Cartella clinica</h3>
       <dl class="griglia">
@@ -72,7 +85,11 @@
           </button>
           <input type="file" id="scegli-foto" accept="image/*" tabindex="-1" aria-label="File della foto" hidden>
           <p id="riepilogo-nome"></p>
-          <p id="riepilogo-tratti"></p>
+          <div class="tratti">
+            <span><b>Ex</b> <strong data-tratto="ex"></strong></span>
+            <span><b>Pensione</b> <strong data-tratto="pensione"></strong></span>
+            <span><b>Hobby</b> <strong data-tratto="hobby"></strong></span>
+          </div>
         </div>
 
         <div class="segmenti" role="radiogroup" aria-label="Sezione">
@@ -128,22 +145,30 @@
       <fieldset id="briscola" class="card">
         <legend>Briscola</legend>
         <div class="semi">
-        <label class="seme denari"><input type="radio" name="briscola" value="denari"><span>Denari</span></label>
-        <label class="seme coppe"><input type="radio" name="briscola" value="coppe"><span>Coppe</span></label>
-        <label class="seme bastoni"><input type="radio" name="briscola" value="bastoni"><span>Bastoni</span></label>
-        <label class="seme spade"><input type="radio" name="briscola" value="spade"><span>Spade</span></label>
+          <label class="seme"><input type="radio" name="briscola" value="denari"><span><img src="img/seme-denari.png" alt="Denari" width="56" height="56"></span></label>
+          <label class="seme"><input type="radio" name="briscola" value="coppe"><span><img src="img/seme-coppe.png" alt="Coppe" width="56" height="56"></span></label>
+          <label class="seme"><input type="radio" name="briscola" value="bastoni"><span><img src="img/seme-bastoni.png" alt="Bastoni" width="56" height="56"></span></label>
+          <label class="seme"><input type="radio" name="briscola" value="spade"><span><img src="img/seme-spade.png" alt="Spade" width="56" height="56"></span></label>
         </div>
-        <label class="in-riga">Seme in più (aiuto)
-          <select id="aiuto-seme">
-          <option value="">Nessuno</option>
-          <option value="denari">Denari</option>
-          <option value="coppe">Coppe</option>
-          <option value="bastoni">Bastoni</option>
-          <option value="spade">Spade</option>
-          </select>
-        </label>
+        <p id="titolo-aiuto">Seme in più (aiuto)</p>
+        <details id="aiuto-seme">
+          <summary aria-describedby="titolo-aiuto"><span id="aiuto-scelto"></span></summary>
+          <div role="radiogroup" aria-labelledby="titolo-aiuto">
+          <label><input type="radio" name="aiuto-seme" value="" checked><span><svg class="vuoto" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Nessuno</span></label>
+          <label><input type="radio" name="aiuto-seme" value="denari"><span><img src="img/seme-denari.png" alt="" width="36" height="36">Denari</span></label>
+          <label><input type="radio" name="aiuto-seme" value="coppe"><span><img src="img/seme-coppe.png" alt="" width="36" height="36">Coppe</span></label>
+          <label><input type="radio" name="aiuto-seme" value="bastoni"><span><img src="img/seme-bastoni.png" alt="" width="36" height="36">Bastoni</span></label>
+          <label><input type="radio" name="aiuto-seme" value="spade"><span><img src="img/seme-spade.png" alt="" width="36" height="36">Spade</span></label>
+          </div>
+        </details>
       </fieldset>
-      <p id="stato-prova" class="nota"></p>
+      <dl class="griglia stato">
+        <div class="card"><dt>Carte nel mazzo</dt><dd id="stato-carte"></dd></div>
+        <div class="card"><dt>Assi usciti</dt><dd id="stato-assi"></dd></div>
+        <div class="card"><dt>Fastidio</dt><dd id="stato-fastidio"></dd></div>
+        <div class="card"><dt>Spocchia</dt><dd id="stato-spocchia"></dd></div>
+      </dl>
+      <p id="avviso-briscola" class="nota">Scegli la briscola.</p>
       <button type="button" id="estrai" class="gigante">Estrai con Descrittore</button>
       <div class="griglia">
         <button type="button" id="estrai-senza" class="tenue">Estrai senza (Fastidio +2)</button>
@@ -304,11 +329,19 @@
     <form method="dialog"><button>Chiudi</button></form>
   </dialog>
 
+  <dialog id="conferma" role="alertdialog" aria-labelledby="testo-conferma">
+    <p id="testo-conferma"></p>
+    <form method="dialog" class="scelte">
+      <button value="si" class="si">Sì</button>
+      <button value="no" class="no" autofocus>No</button>
+    </form>
+  </dialog>
+
   <dialog id="pennichella" aria-labelledby="titolo-pennichella">
     <h2 id="titolo-pennichella">Pennichella!</h2>
     <p>Estrai una carta. Se non è di briscola, hai dimenticato quasi tutto quello che è accaduto.</p>
     <button type="button" id="estrai-pennichella">Estrai la carta</button>
-    <p id="esito-pennichella" aria-live="polite"></p>
+    <div id="esito-pennichella" aria-live="polite"></div>
     <p>Risolvendo si azzerano Fastidio, Scenata e Scenate fatte.</p>
     <button type="button" id="risolvi">Risolta</button>
     <button type="button" id="annulla">Annulla, ho sbagliato</button>

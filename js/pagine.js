@@ -2,8 +2,6 @@ import * as g from './generatori.js';
 import { VERSIONE } from './versione.js';
 
 const $ = (selettore) => document.querySelector(selettore);
-const CHIAVE_MEDICINE = 'villa-pennichella:medicine';
-const INTERVALLO = 6 * 60 * 60 * 1000;
 
 function el(tag, testo = '', classe = '') {
   const nodo = document.createElement(tag);
@@ -28,24 +26,6 @@ function residente(p, usa) {
     ex: p.ex, pensione: p.pensione, hobby: p.hobby,
   }));
   return riquadro(`${g.maiuscole(p.nome)} "${g.maiuscole(p.soprannome)}" ${g.maiuscole(p.cognome)}`, tratti(p), el('p', p.descrizione, 'descrizione'), bottone);
-}
-
-function medicine() {
-  let scadenza = 0;
-  try { scadenza = Number(localStorage.getItem(CHIAVE_MEDICINE)); } catch { /* memoria non disponibile */ }
-  const riparti = () => {
-    scadenza = Date.now() + INTERVALLO;
-    try { localStorage.setItem(CHIAVE_MEDICINE, scadenza); } catch { /* memoria non disponibile */ }
-    mostra();
-  };
-  const mostra = () => {
-    const resta = scadenza - Date.now();
-    const testo = resta > 0 ? g.formattaTempo(resta) : 'Prendi le medicine!';
-    if ($('#timer').textContent !== testo) $('#timer').textContent = testo;
-  };
-  $('#medicine').addEventListener('click', riparti);
-  if (scadenza > 0) mostra(); else riparti();
-  setInterval(mostra, 1000);
 }
 
 // "[testo|chiave]" diventa un pulsante che apre la voce collegata.
@@ -87,7 +67,6 @@ async function leggi(nome) {
 }
 
 export async function avviaPagine(usa) {
-  medicine();
   $('#versione').textContent = VERSIONE;
   $('#apri-about').addEventListener('click', () => $('#about').showModal());
   $('#apri-notifiche').addEventListener('click', () => $('#notifiche').showModal());

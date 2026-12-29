@@ -33,9 +33,3 @@ export function cerca(personaggi, testo) {
   return personaggi.filter((p) =>
     [`${p.nome} ${p.cognome}`, p.soprannome, p.ex, p.pensione, p.hobby].some((v) => v.toLowerCase().includes(t)));
 }
-
-export function formattaTempo(ms) {
-  const s = Math.max(0, Math.ceil(ms / 1000));
-  const due = (n) => String(n).padStart(2, '0');
-  return `${Math.floor(s / 3600)}:${due(Math.floor(s / 60) % 60)}:${due(s % 60)}`;
-}

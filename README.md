@@ -8,7 +8,7 @@
 - **Prova:** mazzo personale da 40 carte, briscola scelta a mano, esiti applicati alla scheda, Scenata, aiuto e Pennichella.
 - **Generatori:** anziano, descrittori, carta, tema, evento e pettegolezzo casuali, elenco dei residenti con ricerca.
 - **Regole:** esiti delle carte, FAQ e regole opzionali.
-- **Home:** timer delle medicine e cartella clinica.
+- **Home:** riepilogo della scheda (tocca per aprirla) e cartella clinica.
 - **Impostazioni:** regole, schermo sempre acceso, cancellazione di tutti i dati, About e Licenze.
 
 Funziona offline e si può installare. Non ha un server: i dati restano nel browser del dispositivo. Cancellando i dati del sito si perde la scheda, quindi conviene esportarla.

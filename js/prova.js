@@ -1,3 +1,4 @@
+import { conferma } from './conferma.js';
 import * as regole from './regole.js';
 import { pesca, nuovoMazzo, assiUsciti, caricaMazzo, salvaMazzo } from './mazzo.js';
 import { scegli, immagineCarta } from './generatori.js';
@@ -28,11 +29,19 @@ export function avviaProva(leggiScheda, aggiorna) {
     disegna();
   }
 
+  function mostraAiuto() {
+    const scelto = $('[name=aiuto-seme]:checked + span');
+    $('#aiuto-scelto').replaceChildren(...scelto.cloneNode(true).childNodes);
+  }
+
   function disegna() {
     const s = leggiScheda();
     for (const r of document.querySelectorAll('[name=briscola]')) r.checked = r.value === mazzo.briscola;
-    $('#stato-prova').textContent = `Carte nel mazzo: ${mazzo.carte.length}. Assi usciti: ${assiUsciti(mazzo)}. `
-      + `Fastidio ${s.fastidio}/4, Spocchia ${s.spocchia}/4.${mazzo.briscola ? '' : ' Scegli la briscola.'}`;
+    $('#stato-carte').textContent = mazzo.carte.length;
+    $('#stato-assi').textContent = `${assiUsciti(mazzo)}/4`;
+    $('#stato-fastidio').textContent = `${s.fastidio}/4`;
+    $('#stato-spocchia').textContent = `${s.spocchia}/4`;
+    $('#avviso-briscola').hidden = Boolean(mazzo.briscola);
     for (const id of ['#estrai', '#estrai-senza', '#estrai-pennichella']) $(id).disabled = !mazzo.briscola;
     $('#scenata-subito').disabled = !s.scenata;
   }
@@ -48,10 +57,17 @@ export function avviaProva(leggiScheda, aggiorna) {
 
   // Estrae, usando la briscola di prima dell'eventuale rimescolata.
   function estraiCarta() {
-    const briscole = [mazzo.briscola, $('#aiuto-seme').value];
+    const briscole = [mazzo.briscola, $('[name=aiuto-seme]:checked').value];
     const estratta = pesca(mazzo);
     cambiaMazzo(estratta.mazzo);
     return { ...estratta, briscole };
+  }
+
+  const verdetto = (successo, testo) => el('p', testo, `verdetto ${successo ? 'successo' : 'fallimento'}`);
+
+  // Lamento o Scenata ribaltano il fallimento: il riquadro diventa verde.
+  function diventaSuccesso(testo) {
+    $('#esito .verdetto').replaceWith(verdetto(true, testo));
   }
 
   // Dopo un successo gli altri rimedi al fallimento non servono più.
@@ -60,7 +76,7 @@ export function avviaProva(leggiScheda, aggiorna) {
   function faiScenata(b) {
     if (!leggiScheda().scenata) return;
     chiudiScelte();
-    b.after(el('p', 'Scenata: la prova è un successo.'));
+    diventaSuccesso('Scenata: la prova è un successo.');
     applica(regole.faiScenata(leggiScheda()));
   }
 
@@ -68,7 +84,7 @@ export function avviaProva(leggiScheda, aggiorna) {
     const { carta, briscole, rimescolato } = estraiCarta();
     const e = regole.esitoCarta(carta, briscole);
     const righe = [immagineCarta(carta),
-      el('p', `${e.briscola ? 'Di briscola' : 'Non di briscola'}: ${e.successo ? 'successo' : 'fallimento'}.`)];
+      verdetto(e.successo, `${e.briscola ? 'Di briscola' : 'Non di briscola'}: ${e.successo ? 'successo' : 'fallimento'}.`)];
     if (e.spocchia) righe.push(el('p', `Spocchia +${e.spocchia}.`));
     if (e.fastidio) righe.push(el('p', `Fastidio +${e.fastidio}.`));
     if (e.gossip) righe.push(el('p', 'Dichiara un Pettegolezzo vero. Puoi cambiare la briscola con il seme di uno scarto: avvisa il tavolo.'));
@@ -85,7 +101,7 @@ export function avviaProva(leggiScheda, aggiorna) {
     if (e.lamento) {
       righe.push(bottone('Mi lamento: diventa un successo', (b) => {
         chiudiScelte();
-        b.after(el('p', 'Successo.'));
+        diventaSuccesso('Successo.');
       }));
     }
     if (e.riestrai) {
@@ -128,32 +144,54 @@ export function avviaProva(leggiScheda, aggiorna) {
     if (!pennichella) estrai();
   });
   $('#scenata-subito').addEventListener('click', () => {
-    mostra('Scenata!', el('p', 'Successo automatico, senza estrarre. Descrivila a dovere.'));
+    mostra('Scenata!', verdetto(true, 'Successo automatico.'), el('p', 'Senza estrarre. Descrivila a dovere.'));
     applica(regole.faiScenata(leggiScheda()));
   });
   $('#aiuta').addEventListener('click', () => {
     mostra('Aiuto', el('p', 'Fastidio +1. Puoi scegliere un seme in più per chi estrae. Poi segna il Fastidio o la Spocchia che la sua carta indica.'));
     applica(regole.aumentaFastidio(leggiScheda(), 1));
   });
-  $('#rimescola').addEventListener('click', () => {
-    if (confirm('Rimettere tutte le carte nel mazzo?')) cambiaMazzo(nuovoMazzo(mazzo.briscola));
+  $('#rimescola').addEventListener('click', async () => {
+    if (await conferma('Rimettere tutte le carte nel mazzo?')) cambiaMazzo(nuovoMazzo(mazzo.briscola));
   });
   for (const r of document.querySelectorAll('[name=briscola]')) {
     r.addEventListener('change', () => cambiaMazzo({ ...mazzo, briscola: r.value }));
   }
 
+  // Un <select> non può mostrare immagini: il menu è un <details> con dei radio.
+  for (const r of document.querySelectorAll('[name=aiuto-seme]')) {
+    r.addEventListener('change', mostraAiuto);
+    // Il clic da tastiera (frecce) ha detail 0: il menu resta aperto.
+    r.addEventListener('click', (e) => { if (e.detail) $('#aiuto-seme').open = false; });
+  }
+  const menu = $('#aiuto-seme');
+  menu.addEventListener('keydown', (e) => {
+    if (!menu.open || (e.key !== 'Escape' && !(e.key === 'Enter' && e.target.matches('input')))) return;
+    e.preventDefault();
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  });
+  // Si chiude toccando fuori o uscendo con Tab.
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+  menu.addEventListener('focusout', (e) => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false; });
+  mostraAiuto();
+
   $('#estrai-pennichella').addEventListener('click', () => {
     const { carta, briscole, rimescolato } = estraiCarta();
     $('#estrai-pennichella').disabled = true;
-    const ricordo = briscole.includes(carta.seme) ? 'è di briscola, ricordi tutto.' : 'non è di briscola, hai dimenticato quasi tutto.';
-    $('#esito-pennichella').textContent = `${carta.nome}: ${ricordo}${rimescolato ? ' Mazzo rimescolato: scegli la nuova briscola.' : ''}`;
+    const ricordo = briscole.includes(carta.seme) ? 'Di briscola: ricordi tutto.' : 'Non di briscola: hai dimenticato quasi tutto.';
+    const box = el('div', '', 'riquadro');
+    box.append(el('h3', carta.nome), immagineCarta(carta), verdetto(briscole.includes(carta.seme), ricordo));
+    if (rimescolato) box.append(el('p', 'Mazzo rimescolato: scegli la nuova briscola.'));
+    $('#esito-pennichella').replaceChildren(box);
   });
 
   return {
     disegna,
     apriPennichella() {
-      $('#aiuto-seme').value = '';
-      $('#esito-pennichella').textContent = '';
+      $('[name=aiuto-seme][value=""]').checked = true;
+      mostraAiuto();
+      $('#esito-pennichella').replaceChildren();
       disegna();
       if (!finestra.open) finestra.showModal();
     },
