@@ -1,0 +1,11 @@
+{
+  "scenata": "La Scenata può essere fatta prima di un'estrazione per avere un Successo automatico, altrimenti dopo la prova può trasformare un fallimento in Successo (tranne l'asso non di [briscola|briscola]).",
+  "pennichella": "Quando fai la 3za [scenata|scenata] devi riposare. Estrai una carta, se non è di [briscola|briscola] dimentichi quasi tutto quello che è accaduto. Quasi.",
+  "briscola": "La briscola si estrae come prima carta e il suo seme diventa il 'seme di briscola'. Se una carta è dello stesso seme della briscola si dice 'di briscola. Andate a imparare a giocare a briscola. Che ci fate qui?'",
+  "pettegolezzo": "Il pettegolezzo può essere dichiarato in ogni momento. L'affermazione dell'anziano diventa vera all'istante e retroattivamente se possibile. Tutto il gruppo può suggerire e partecipare. E' anche la loro storia, non fate i giovani.",
+  "insulti": "Quando esce un asso di briscola, chi complimenta il fortunato anziano guadagna [Spocchia (1)|spocchia]. Lo stesso vale per chi insulta l'anziano quando esce un asso non di [briscola|briscola].",
+  "spocchia": "Assegnatela ogni qualvolta l'anziano fa una bella giocata o qualcosa di cui può bullarsi. Non fate i tirchi.",
+  "fastidio": "Assegnatelo ogni qualvolta l'anziano si [lamenta|lamento], se si [lamenta|lamento] il giocatore o se una semplice situazione può risultare fastidiosa per gli anziani. Si fermano a parlare con un giovane che dice 'Bella zio!'? Alza il [fastidio|fastidio] di tutti.",
+  "aiuto": "Aiutare un anziano, per quanto possa provocare [fastidio|fastidio], è un ottimo modo per guadagnare [fastidio|fastidio] o [spocchia|spocchia] al di fuori della tua azione. Quel [pettegolezzo|pettegolezzo] si avvicina!",
+  "lamento": "Lamentarsi può essere giocato in diversi modi, dallo sproloquio sugli smarfon di 2 ore all'imprecazione secca 'ma porca di quella porc...'. Siate fantasiosi ma non prolissi!"
+}

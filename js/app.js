@@ -1,0 +1,152 @@
+import * as regole from './regole.js';
+import { VUOTA, pulisci, carica, salva } from './stato.js';
+import { avviaPagine } from './pagine.js';
+import { avviaProva } from './prova.js';
+
+const $ = (selettore) => document.querySelector(selettore);
+const modulo = $('#modulo');
+const pennichella = $('#pennichella');
+let scheda = carica();
+
+function avvisa(testo) {
+  $('#avviso').textContent = testo;
+  $('#avviso').hidden = !testo;
+}
+
+function disegna() {
+  for (const campo of modulo.elements) {
+    if (!(campo.name in VUOTA)) continue;
+    if (campo.type === 'checkbox') campo.checked = scheda[campo.name];
+    // Non si riscrive un campo invariato, per non spostare il cursore.
+    else if (campo.value !== scheda[campo.name]) campo.value = scheda[campo.name];
+  }
+  for (const gruppo of modulo.querySelectorAll('[data-contatore]')) {
+    gruppo.querySelectorAll('.caselle input').forEach((c, i) => { c.checked = i < scheda[gruppo.dataset.contatore]; });
+  }
+  $('#riepilogo-nome').textContent = [scheda.nome, scheda.soprannome && `"${scheda.soprannome}"`, scheda.cognome].filter(Boolean).join(' ') || 'Nuovo Anziano';
+  $('#riepilogo-tratti').textContent = [scheda.ex && `Ex ${scheda.ex}`, scheda.pensione && `${scheda.pensione} in pensione`, scheda.hobby].filter(Boolean).join(' · ');
+  for (const img of [$('#foto'), $('#avatar-testata')]) {
+    img.hidden = !scheda.foto;
+    if (scheda.foto) img.src = scheda.foto;
+  }
+  $('#fai-scenata').disabled = !scheda.scenata;
+  $('#usa-pettegolezzo').disabled = !scheda.pettegolezzo;
+  prova.disegna();
+}
+
+function aggiorna(nuova, daRisolvere = false) {
+  scheda = nuova;
+  avvisa(salva(scheda) ? '' : 'Salvataggio non riuscito: esporta la scheda per non perderla.');
+  disegna();
+  if (daRisolvere) prova.apriPennichella();
+}
+
+const imposta = {
+  fastidio: regole.impostaFastidio,
+  spocchia: regole.impostaSpocchia,
+  scenate: (s, n) => ({ scheda: { ...s, scenate: n } }),
+};
+
+for (const gruppo of modulo.querySelectorAll('[data-contatore]')) {
+  const nome = gruppo.dataset.contatore;
+  const quante = nome === 'scenate' ? regole.SCENATE_MAX : regole.PIENO;
+  for (let n = 1; n <= quante; n++) {
+    const casella = document.createElement('input');
+    casella.type = 'checkbox';
+    casella.setAttribute('aria-label', `${nome} ${n}`);
+    casella.addEventListener('change', () => {
+      const esito = imposta[nome](scheda, casella.checked ? n : n - 1);
+      aggiorna(esito.scheda, esito.pennichella);
+    });
+    gruppo.querySelector('.caselle').append(casella);
+  }
+}
+
+modulo.addEventListener('submit', (e) => e.preventDefault());
+modulo.addEventListener('input', ({ target }) => {
+  if (!(target.name in VUOTA)) return;
+  aggiorna({ ...scheda, [target.name]: target.type === 'checkbox' ? target.checked : target.value });
+});
+
+$('#fai-scenata').addEventListener('click', () => {
+  const esito = regole.faiScenata(scheda);
+  aggiorna(esito.scheda, esito.pennichella);
+});
+$('#usa-pettegolezzo').addEventListener('click', () => aggiorna(regole.usaPettegolezzo(scheda)));
+$('#risolvi').addEventListener('click', () => { pennichella.close(); aggiorna(regole.risolviPennichella(scheda)); });
+$('#annulla').addEventListener('click', () => pennichella.close());
+
+// La foto si riduce prima di salvarla: localStorage tiene pochi MB.
+$('#scegli-foto').addEventListener('change', async ({ target }) => {
+  const [file] = target.files;
+  target.value = '';
+  if (!file) return;
+  try {
+    const immagine = await createImageBitmap(file);
+    const scala = Math.min(1, 480 / Math.max(immagine.width, immagine.height));
+    const tela = document.createElement('canvas');
+    tela.width = Math.round(immagine.width * scala);
+    tela.height = Math.round(immagine.height * scala);
+    tela.getContext('2d').drawImage(immagine, 0, 0, tela.width, tela.height);
+    aggiorna({ ...scheda, foto: tela.toDataURL('image/jpeg', 0.8) });
+  } catch {
+    avvisa('Immagine non leggibile.');
+  }
+});
+
+$('#esporta').addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(scheda)], { type: 'application/json' }));
+  link.download = `scheda-${scheda.nome || 'anziano'}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+
+$('#importa').addEventListener('change', async ({ target }) => {
+  const [file] = target.files;
+  target.value = '';
+  if (!file) return;
+  try {
+    const nuova = pulisci(JSON.parse(await file.text()));
+    if (Object.keys(VUOTA).every((k) => nuova[k] === VUOTA[k])) throw new Error('nessun dato');
+    if (confirm('Sostituire la scheda attuale con quella importata?')) aggiorna(nuova);
+  } catch {
+    avvisa('File non valido: non è una scheda.');
+  }
+});
+
+$('#nuova').addEventListener('click', () => {
+  if (confirm('Cancellare la scheda attuale?')) aggiorna({ ...VUOTA });
+});
+
+function naviga() {
+  const voluta = location.hash.slice(1);
+  const pagine = [...document.querySelectorAll('main > section')];
+  const id = pagine.some((p) => p.id === voluta) ? voluta : 'home';
+  for (const p of pagine) p.hidden = p.id !== id;
+  scrollTo(0, 0);
+  for (const a of document.querySelectorAll('nav a')) {
+    if (a.hash === `#${id}`) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
+}
+function usaComeScheda(campi) {
+  const vuota = Object.keys(VUOTA).every((k) => scheda[k] === VUOTA[k]);
+  if (!vuota && !confirm('Sostituire tutta la scheda attuale, note e foto comprese?')) return;
+  aggiorna({ ...VUOTA, ...campi });
+  location.hash = '#scheda';
+}
+
+const prova = avviaProva(() => scheda, aggiorna);
+avviaPagine(usaComeScheda);
+addEventListener('hashchange', naviga);
+naviga();
+disegna();
+
+// Installazione e uso offline (servono HTTPS o localhost).
+navigator.serviceWorker?.register('sw.js').catch(() => {});
+addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  $('#installa').hidden = false;
+  $('#installa').onclick = () => { e.prompt(); $('#installa').hidden = true; };
+});
