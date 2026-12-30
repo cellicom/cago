@@ -44,7 +44,7 @@ function residente(p, usa) {
     img.className = 'ritratto';
     ritratto.push(img);
   }
-  return riquadro(`${g.maiuscole(p.nome)} "${g.maiuscole(p.soprannome)}" ${g.maiuscole(p.cognome)}`, ...ritratto, tratti(p), el('p', p.descrizione, 'descrizione'), bottone);
+  return riquadro([g.maiuscole(p.nome), p.soprannome && `"${g.maiuscole(p.soprannome)}"`, g.maiuscole(p.cognome)].filter(Boolean).join(' '), ...ritratto, tratti(p), el('p', p.descrizione, 'descrizione'), bottone);
 }
 
 // "[testo|chiave]" diventa un pulsante che apre la voce collegata.
