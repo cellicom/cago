@@ -116,8 +116,8 @@ La licenza del codice non copre i contenuti di Green Oaks né le immagini delle 
 
 ## Crediti
 
-Green Oaks è un gioco di Roberto de Lula, pubblicato da Fumble srls. Questa app è un aiuto al gioco, creata da [cellicom](https://linktr.ee/cellicom). Parte dei contenuti deriva dall'app companion originale, di cui codice e grafica non sono stati riusati.
+Green Oaks è un gioco di Roberto de Luca, pubblicato da Fumble srls. Questa app è un aiuto al gioco, creata da [cellicom](https://linktr.ee/cellicom). Parte dei contenuti deriva dall'app companion originale, di cui codice e grafica non sono stati riusati.
 
-I contenuti di Green Oaks sono distribuiti con licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it). L'app li adatta e li amplia: testi originali e aggiunte (le regole e i dati in `data/`) si condividono con la stessa licenza, citando gli autori e non a scopo commerciale. Questa licenza non copre il codice né le immagini delle carte.
+I contenuti di Green Oaks sono distribuiti con licenza [CC BY-NC-SA 3.0 IT](https://creativecommons.org/licenses/by-nc-sa/3.0/it/). L'app li adatta e li amplia: testi originali e aggiunte (le regole e i dati in `data/`) si condividono con la stessa licenza, citando gli autori e non a scopo commerciale. Questa licenza non copre il codice né le immagini delle carte.
 
 Le immagini in `img/temi/dal-negro/` riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. L'app non è affiliata a Dal Negro. Le carte Custom e Vintage sono generate con Gemini.
