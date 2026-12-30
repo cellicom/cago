@@ -4,14 +4,30 @@
 
 ## Cosa fa
 
-- **Scheda:** dati dell'Anziano, foto, Fastidio, Spocchia, Scenate, Necrologio, Parole Sagge e note. Si salva da sola e si può esportare e importare.
-- **Prova:** mazzo personale da 40 carte, briscola scelta a mano, esiti applicati alla scheda, Scenata, aiuto e Pennichella.
-- **Generatori:** anziano, descrittori, carta, tema, evento e pettegolezzo casuali, elenco dei residenti con ricerca.
-- **Regole:** esiti delle carte, FAQ e regole opzionali.
-- **Home:** riepilogo della scheda (tocca per aprirla) e cartella clinica.
-- **Impostazioni:** regole, schermo sempre acceso, cancellazione di tutti i dati, About e Licenze.
+- **Home:** riepilogo dell'Anziano (tocca per aprire la scheda) e cartella clinica casuale. Senza scheda, propone di crearne o generarne uno.
+- **Scheda:** in tre sezioni (Stato, Anagrafica, Note): Fastidio, Spocchia, Scenate, Necrologio, Parole Sagge, Ex, pensione, hobby e note. La foto si carica dal dispositivo o si sceglie tra 12 ritratti. Si salva da sola e si può esportare, importare o ricominciare.
+- **Prova:** mazzo personale da 40 carte, briscola scelta a mano, seme in più quando qualcuno aiuta. Estrazione con o senza Descrittore, Scenata, lamento, Sproloquio e Pennichella. Gli esiti si applicano alla scheda e l'ultima prova si può annullare.
+- **Genera:** anziano, descrittori, carta, tema, evento e pettegolezzo casuali; elenco dei residenti e raccolta di dicerie, entrambi con ricerca. Anziani e descrittori generati si possono copiare sulla scheda.
+- **Regole:** esiti delle carte, FAQ e regole opzionali. Si aprono dalle Impostazioni o dal "?" nella Prova.
+- **Impostazioni:** schermo sempre acceso, tipo di carte, download delle immagini, Regole, About, Licenze, installazione e cancellazione di tutti i dati.
 
-Funziona offline e si può installare: le immagini di carte e ritratti si salvano con "Download immagini" nelle Impostazioni. Non ha un server: i dati restano nel browser del dispositivo. Cancellando i dati del sito si perde la scheda, quindi conviene esportarla.
+La campanella in alto apre le notifiche.
+
+## Tipo di carte
+
+| Tema | Immagini | Cartella |
+| --- | --- | --- |
+| **Custom** (predefinito) | generate con Gemini | `img/temi/custom/` |
+| **Vintage** | generate con Gemini | `img/temi/vintage/` |
+| **Dal Negro** | mazzo siciliano di Dal Negro | `img/temi/dal-negro/` |
+
+Ogni tema ha `carte/carta-0.jpg` … `carta-39.jpg` (denari, coppe, bastoni, spade; per ogni seme asso, 2-7, donna, cavallo, re) e `semi/seme-<seme>.png`.
+
+## Offline e dati
+
+L'app si può installare e funziona offline. L'app e i contenuti si salvano da soli. Le immagini di carte e ritratti si salvano tutte insieme con "Download immagini" nelle Impostazioni; senza, offline si vedono solo quelle già visualizzate.
+
+Non c'è un server: i dati restano nel browser del dispositivo. "Cancella tutti i dati" elimina scheda, mazzo, preferenze e immagini scaricate. Si perde tutto anche cancellando i dati del sito, quindi conviene esportare la scheda.
 
 ## Avvio in locale
 
@@ -46,19 +62,24 @@ Per installare l'app:
 ## Struttura
 
 ```
-index.html               schermate
+index.html               schermate e icone SVG
 css/app.css              stile
-js/app.js                scheda e navigazione
+js/app.js                scheda, navigazione e installazione
+js/pagine.js             Home, Genera, Regole, About e notifiche
+js/prova.js              schermata Prova
+js/impostazioni.js       schermo acceso, tipo di carte, download e cancellazione
 js/regole.js             contatori ed esiti delle carte
 js/mazzo.js              mazzo e rimescolata
-js/prova.js              schermata Prova
-js/pagine.js             Home, Generatori, Regole
-js/impostazioni.js       schermo acceso e cancellazione dei dati
-js/generatori.js         estrazioni casuali e ricerca
+js/generatori.js         carte, estrazioni casuali e ricerca
 js/stato.js              salvataggio della scheda
+js/tema.js               tema delle carte
+js/immagini.js           elenco delle immagini da scaricare
+js/conferma.js           finestra di conferma Sì/No
+js/icona.js              icone dei pulsanti creati dal codice
 js/versione.js           versione, scritta dall'hook di git
 sw.js                    uso offline
 data/                    contenuti in JSON
+img/                     temi delle carte, ritratti e icone dell'app
 test/                    test (node --test)
 ```
 
@@ -68,7 +89,7 @@ Temi, eventi, personaggi, pettegolezzi, FAQ e regole opzionali sono nei file in 
 
 Gli esiti delle carte mostrati in "Regole" sono scritti in `index.html`. Quelli applicati alla scheda sono in `js/regole.js`. Se cambia una regola, vanno aggiornati entrambi.
 
-Un nuovo file in `css`, `js`, `data` o `img` va aggiunto all'elenco in `sw.js`. Un test segnala se manca.
+Un nuovo file in `css`, `js`, `data` o `img/icone` va aggiunto all'elenco in `sw.js`. Le immagini di temi e ritratti stanno invece in `js/immagini.js`: un nuovo tema si aggiunge a `TEMI` in `js/tema.js` e alle scelte in `index.html`. Un test segnala i file mancanti.
 
 ## Scelte sulle regole
 
@@ -88,4 +109,4 @@ Green Oaks è un gioco di Roberto de Lula, pubblicato da Fumble srls. Questa app
 
 I contenuti di Green Oaks sono distribuiti con licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it). L'app li adatta e li amplia: testi originali e aggiunte (le regole e i dati in `data/`) si condividono con la stessa licenza, citando gli autori e non a scopo commerciale. La licenza non copre il codice né le immagini delle carte.
 
-In Impostazioni si sceglie il tipo di carte: **Custom** (predefinito) e **Vintage**, con immagini generate con Gemini, o **Dal Negro**. Stanno in `img/temi/<tema>/`; quelle in `img/temi/dal-negro/` riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. L'app non è affiliata a Dal Negro.
+Le immagini in `img/temi/dal-negro/` riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. L'app non è affiliata a Dal Negro. Le carte Custom e Vintage sono generate con Gemini.
