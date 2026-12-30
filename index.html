@@ -165,20 +165,20 @@
       <fieldset id="briscola" class="card">
         <legend>Briscola <span id="avviso-briscola" role="status">⚠ Scegli il seme</span></legend>
         <div class="semi">
-          <label class="seme"><input type="radio" name="briscola" value="denari"><span><img src="img/semi/seme-denari.png" alt="Denari" width="56" height="56"></span></label>
-          <label class="seme"><input type="radio" name="briscola" value="coppe"><span><img src="img/semi/seme-coppe.png" alt="Coppe" width="56" height="56"></span></label>
-          <label class="seme"><input type="radio" name="briscola" value="bastoni"><span><img src="img/semi/seme-bastoni.png" alt="Bastoni" width="56" height="56"></span></label>
-          <label class="seme"><input type="radio" name="briscola" value="spade"><span><img src="img/semi/seme-spade.png" alt="Spade" width="56" height="56"></span></label>
+          <label class="seme"><input type="radio" name="briscola" value="denari"><span><img src="img/temi/custom/semi/seme-denari.png" data-seme="denari" alt="Denari" width="56" height="56"></span></label>
+          <label class="seme"><input type="radio" name="briscola" value="coppe"><span><img src="img/temi/custom/semi/seme-coppe.png" data-seme="coppe" alt="Coppe" width="56" height="56"></span></label>
+          <label class="seme"><input type="radio" name="briscola" value="bastoni"><span><img src="img/temi/custom/semi/seme-bastoni.png" data-seme="bastoni" alt="Bastoni" width="56" height="56"></span></label>
+          <label class="seme"><input type="radio" name="briscola" value="spade"><span><img src="img/temi/custom/semi/seme-spade.png" data-seme="spade" alt="Spade" width="56" height="56"></span></label>
         </div>
         <p id="titolo-aiuto">Seme in più (aiuto)</p>
         <details id="aiuto-seme">
           <summary aria-describedby="titolo-aiuto"><span id="aiuto-scelto"></span></summary>
           <div role="radiogroup" aria-labelledby="titolo-aiuto">
           <label><input type="radio" name="aiuto-seme" value="" checked><span><svg class="vuoto" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Nessuno</span></label>
-          <label><input type="radio" name="aiuto-seme" value="denari"><span><img src="img/semi/seme-denari.png" alt="" width="36" height="36">Denari</span></label>
-          <label><input type="radio" name="aiuto-seme" value="coppe"><span><img src="img/semi/seme-coppe.png" alt="" width="36" height="36">Coppe</span></label>
-          <label><input type="radio" name="aiuto-seme" value="bastoni"><span><img src="img/semi/seme-bastoni.png" alt="" width="36" height="36">Bastoni</span></label>
-          <label><input type="radio" name="aiuto-seme" value="spade"><span><img src="img/semi/seme-spade.png" alt="" width="36" height="36">Spade</span></label>
+          <label><input type="radio" name="aiuto-seme" value="denari"><span><img src="img/temi/custom/semi/seme-denari.png" data-seme="denari" alt="" width="36" height="36">Denari</span></label>
+          <label><input type="radio" name="aiuto-seme" value="coppe"><span><img src="img/temi/custom/semi/seme-coppe.png" data-seme="coppe" alt="" width="36" height="36">Coppe</span></label>
+          <label><input type="radio" name="aiuto-seme" value="bastoni"><span><img src="img/temi/custom/semi/seme-bastoni.png" data-seme="bastoni" alt="" width="36" height="36">Bastoni</span></label>
+          <label><input type="radio" name="aiuto-seme" value="spade"><span><img src="img/temi/custom/semi/seme-spade.png" data-seme="spade" alt="" width="36" height="36">Spade</span></label>
           </div>
         </details>
       </fieldset>
@@ -240,18 +240,28 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22z" fill="#f5c400"/><path d="M12 9v5M12 17.500v.01" stroke="#10262f" stroke-width="2.2" stroke-linecap="round"/></svg>
         <p><strong>Attenzione!</strong> Meglio non toccare le impostazioni, sennò poi chi lo sente tuo nipote che ti ha impostato tutto. Il tuo Fastidio aumenta di 1.</p>
       </div>
+      <div class="card">
+        <label class="interruttore">Mantieni lo schermo acceso<input type="checkbox" role="switch" id="schermo"></label>
+        <p id="avviso-schermo" class="nota" role="status"></p>
+      </div>
+      <fieldset class="card">
+        <legend>Tipo di carte</legend>
+        <div class="temi">
+          <label><input type="radio" name="tema" value="custom" checked><span><img src="img/temi/custom/carte/carta-20.jpg" alt="" width="210" height="330">Custom</span></label>
+          <label><input type="radio" name="tema" value="vintage"><span><img src="img/temi/vintage/carte/carta-20.jpg" alt="" width="210" height="330">Vintage</span></label>
+          <label><input type="radio" name="tema" value="dal-negro"><span><img src="img/temi/dal-negro/carte/carta-20.jpg" alt="" width="210" height="330">Dal Negro</span></label>
+        </div>
+      </fieldset>
+      <button type="button" id="scarica" class="largo"><svg class="icona" aria-hidden="true"><use href="#i-importa"/></svg><span>Download immagini<small>(per usare l'app offline)</small></span></button>
+      <p id="stato-download" class="nota" role="status"></p>
       <div class="card lista">
         <a class="riga" href="#regole"><svg class="icona" aria-hidden="true"><use href="#i-regole"/></svg><span>Regole</span><span class="freccia" aria-hidden="true">›</span></a>
         <button type="button" class="riga" id="apri-about" aria-haspopup="dialog"><svg class="icona" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></button>
         <button type="button" class="riga" id="apri-licenze" aria-haspopup="dialog"><svg class="icona" aria-hidden="true"><use href="#i-descrittori"/></svg><span>Licenze</span></button>
       </div>
-      <div class="card">
-        <label class="interruttore">Mantieni lo schermo acceso<input type="checkbox" role="switch" id="schermo"></label>
-        <p id="avviso-schermo" class="nota" role="status"></p>
-      </div>
       <button type="button" id="installa" class="largo"><svg class="icona" aria-hidden="true"><use href="#i-importa"/></svg>Installa l'app</button>
       <p id="aiuto-installa" class="nota" role="status" hidden></p>
-      <button type="button" id="cancella-tutto" class="largo pericolo-pieno"><svg class="icona" aria-hidden="true"><use href="#i-cestino"/></svg>Cancella tutti i dati</button>
+      <button type="button" id="cancella-tutto" class="largo pericolo-pieno"><svg class="icona" aria-hidden="true"><use href="#i-cestino"/></svg><span>Cancella tutti i dati<small>(compresi i download)</small></span></button>
     </section>
 
     <section id="regole" hidden>
@@ -343,7 +353,7 @@
     <p class="nome-app">C.A.G.O.</p>
     <p>Companion Aggiornato per Green Oaks</p>
     <p class="nota">v. <span id="versione"></span></p>
-    <p>Un aiuto da tenere al tavolo: scheda dell'Anziano, mazzo e prove, generatori casuali e regole. Funziona anche offline e i dati restano sul tuo dispositivo.</p>
+    <p>Un aiuto da tenere al tavolo: scheda dell'Anziano, mazzo e prove, generatori casuali e regole. Funziona anche offline (per le immagini fai il download dalle Impostazioni) e i dati restano sul tuo dispositivo.</p>
     <p><b>Green Oaks</b> è un gioco di ruolo di Roberto de Lula, pubblicato da Fumble srls (2021): <a href="https://fumblegdr.it" target="_blank" rel="noopener">fumblegdr.it</a></p>
     <p>created with <span class="cuore" role="img" aria-label="love">&#9829;</span> by <a href="https://linktr.ee/cellicom" target="_blank" rel="noopener">cellicom</a></p>
     <form method="dialog"><button><svg class="icona" aria-hidden="true"><use href="#i-chiudi"/></svg>Chiudi</button></form>
@@ -352,9 +362,12 @@
   <dialog id="licenze" aria-labelledby="titolo-licenze">
     <h2 id="titolo-licenze">Licenze</h2>
     <h3>Carte siciliane</h3>
-    <p>Le immagini delle carte riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. L'app non è affiliata a Dal Negro.</p>
+    <p><b>Dal Negro:</b> riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. L'app non è affiliata a Dal Negro.</p>
+    <p><b>Custom</b> e <b>Vintage:</b> immagini generate con Gemini.</p>
     <h3>Gioco</h3>
-    <p>Green Oaks e i suoi contenuti appartengono a Roberto de Lula e Fumble srls. L'app è un aiuto al gioco.</p>
+    <p>I contenuti di Green Oaks, di Roberto de Lula, pubblicato da <a href="https://fumblegdr.it" rel="noopener">Fumble srls</a>, sono distribuiti con licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" rel="license noopener">CC BY-NC-SA 4.0</a>.</p>
+    <p>In questa app i contenuti sono adattati e ampliati. Testi originali e aggiunte si possono condividere e modificare citando gli autori, non a scopo commerciale e con la stessa licenza.</p>
+    <p>La licenza non copre le immagini delle carte.</p>
     <h3>Ritratti</h3>
     <p>I volti di esempio sono generati con Gemini e non raffigurano persone reali.</p>
     <form method="dialog"><button><svg class="icona" aria-hidden="true"><use href="#i-chiudi"/></svg>Chiudi</button></form>

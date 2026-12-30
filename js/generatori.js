@@ -1,4 +1,6 @@
 // Funzioni pure dei generatori. `caso` è sostituibile nei test.
+import { percorsoCarta } from './tema.js';
+
 export const SEMI = ['denari', 'coppe', 'bastoni', 'spade'];
 const VALORI = ['Asso', 'Due', 'Tre', 'Quattro', 'Cinque', 'Sei', 'Sette', 'Donna', 'Cavallo', 'Re'];
 const CAMPI = ['nome', 'soprannome', 'cognome', 'ex', 'pensione', 'hobby', 'descrizione'];
@@ -27,7 +29,8 @@ export function carta(id) {
 
 export function immagineCarta({ id, nome }) {
   const img = new Image(200, 320);
-  img.src = `img/carte/carta-${id}.jpg`;
+  img.src = percorsoCarta(id);
+  img.dataset.carta = id;
   img.alt = nome;
   img.className = 'carta';
   return img;

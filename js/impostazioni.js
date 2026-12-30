@@ -1,4 +1,9 @@
 import { conferma } from './conferma.js';
+import { temaAttuale, impostaTema, applicaTema } from './tema.js';
+import { IMMAGINI } from './immagini.js';
+
+// Stessa cache di sw.js, che così le serve offline.
+const CACHE = 'villa-pennichella';
 const PREFISSO = 'villa-pennichella:';
 const CHIAVE_SCHERMO = `${PREFISSO}schermo`;
 
@@ -6,6 +11,37 @@ const $ = (selettore) => document.querySelector(selettore);
 
 export function avviaImpostazioni() {
   $('#apri-licenze').addEventListener('click', () => $('#licenze').showModal());
+  for (const r of document.querySelectorAll('[name=tema]')) {
+    r.checked = r.value === temaAttuale();
+    r.addEventListener('change', () => impostaTema(r.value));
+  }
+  applicaTema();
+
+  const stato = $('#stato-download');
+  async function mancanti() {
+    const cache = await caches.open(CACHE);
+    const salvate = await Promise.all(IMMAGINI.map((f) => cache.match(f, { ignoreSearch: true })));
+    return IMMAGINI.filter((_, i) => !salvate[i]);
+  }
+  if ('caches' in window) {
+    mancanti().then((m) => { if (!m.length) stato.textContent = 'Immagini già scaricate.'; });
+    $('#scarica').addEventListener('click', async () => {
+      $('#scarica').disabled = true;
+      stato.textContent = 'Scarico le immagini…';
+      try {
+        const cache = await caches.open(CACHE);
+        await cache.addAll(await mancanti());
+        stato.textContent = 'Immagini scaricate: ora funzionano anche offline.';
+      } catch {
+        stato.textContent = 'Download non riuscito: controlla la connessione e riprova.';
+      }
+      $('#scarica').disabled = false;
+    });
+  } else {
+    $('#scarica').disabled = true;
+    stato.textContent = 'Questo browser non lo supporta.';
+  }
+
   const interruttore = $('#schermo');
   let blocco = null;
 
@@ -38,11 +74,16 @@ export function avviaImpostazioni() {
   }
 
   $('#cancella-tutto').addEventListener('click', async () => {
-    if (!await conferma('Cancellare tutti i dati? Scheda, foto, mazzo e preferenze andranno persi e non si possono recuperare.')) return;
+    if (!await conferma('Cancellare tutti i dati? Scheda, foto, mazzo, preferenze e immagini scaricate andranno persi e non si possono recuperare.')) return;
     try {
       // Solo le chiavi dell'app: l'indirizzo può essere condiviso con altri siti.
       Object.keys(localStorage).filter((k) => k.startsWith(PREFISSO)).forEach((k) => localStorage.removeItem(k));
     } catch { /* memoria non disponibile */ }
+    // Solo le immagini: i file dell'app restano, così si apre anche senza rete.
+    try {
+      const cache = await caches.open(CACHE);
+      await Promise.all(IMMAGINI.map((f) => cache.delete(f, { ignoreSearch: true })));
+    } catch { /* cache non disponibile */ }
     location.hash = '#home';
     location.reload();
   });

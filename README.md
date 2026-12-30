@@ -11,7 +11,7 @@
 - **Home:** riepilogo della scheda (tocca per aprirla) e cartella clinica.
 - **Impostazioni:** regole, schermo sempre acceso, cancellazione di tutti i dati, About e Licenze.
 
-Funziona offline e si può installare. Non ha un server: i dati restano nel browser del dispositivo. Cancellando i dati del sito si perde la scheda, quindi conviene esportarla.
+Funziona offline e si può installare: le immagini di carte e ritratti si salvano con "Download immagini" nelle Impostazioni. Non ha un server: i dati restano nel browser del dispositivo. Cancellando i dati del sito si perde la scheda, quindi conviene esportarla.
 
 ## Avvio in locale
 
@@ -86,4 +86,6 @@ Dove il manuale non è chiaro o è in contraddizione, l'app si comporta così:
 
 Green Oaks è un gioco di Roberto de Lula, pubblicato da Fumble srls. Questa app è un aiuto al gioco, creata da [cellicom](https://linktr.ee/cellicom). Parte dei contenuti deriva dall'app companion originale, di cui codice e grafica non sono stati riusati.
 
-Le immagini `img/carte/carta-*.jpg` riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. L'app non è affiliata a Dal Negro.
+I contenuti di Green Oaks sono distribuiti con licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it). L'app li adatta e li amplia: testi originali e aggiunte (le regole e i dati in `data/`) si condividono con la stessa licenza, citando gli autori e non a scopo commerciale. La licenza non copre il codice né le immagini delle carte.
+
+In Impostazioni si sceglie il tipo di carte: **Custom** (predefinito) e **Vintage**, con immagini generate con Gemini, o **Dal Negro**. Stanno in `img/temi/<tema>/`; quelle in `img/temi/dal-negro/` riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. L'app non è affiliata a Dal Negro.
