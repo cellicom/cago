@@ -30,7 +30,12 @@ export function avviaImpostazioni() {
       stato.textContent = 'Scarico le immagini…';
       try {
         const cache = await caches.open(CACHE);
-        await cache.addAll(await mancanti());
+        const da = await mancanti();
+        // A gruppi: quello che è già arrivato resta, e un nuovo tentativo riparte da lì.
+        for (let i = 0; i < da.length; i += 8) {
+          stato.textContent = `Scarico le immagini… ${IMMAGINI.length - da.length + i}/${IMMAGINI.length}`;
+          await Promise.all(da.slice(i, i + 8).map((f) => cache.add(f)));
+        }
         stato.textContent = 'Immagini scaricate: ora funzionano anche offline.';
       } catch {
         stato.textContent = 'Download non riuscito: controlla la connessione e riprova.';

@@ -89,7 +89,7 @@ dd { margin: .35rem 0 0; font-weight: 650; }
 .terzine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
 .terzine > * { min-width: 0; margin: 0; padding-inline: .3rem; gap: .35rem; font-size: .9rem; }
 .terzine .icona { width: 1.2rem; height: 1.2rem; flex: none; }
-#avviso { color: var(--rosso); font-weight: 700; }
+#avviso { position: fixed; z-index: 3; bottom: calc(var(--alta-barra) + .5rem); left: 1rem; right: 1rem; max-width: 30rem; margin: 0 auto; padding: .8rem 1rem; border-radius: .8rem; background: var(--rosso); color: var(--bianco); font-weight: 700; box-shadow: var(--ombra); cursor: pointer; }
 
 /* Prova e carte */
 .semi { clear: both; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
@@ -149,6 +149,7 @@ dialog button.tenue { background: var(--tenue); color: var(--blu); }
 a.riga { align-items: center; gap: .5rem; min-height: 3rem; font-weight: 650; text-decoration: none; }
 .freccia { margin-left: auto; font-size: 1.5rem; color: var(--blu); }
 .pericolo-pieno { background: var(--rosso); }
+#in-sospeso { margin: 0 0 .85rem; }
 .indietro { display: inline-flex; min-height: 2.75rem; align-items: center; margin-bottom: .25rem; color: var(--blu); font-weight: 650; text-decoration: none; }
 #licenze { max-height: 90dvh; }
 .riepilogo { display: block; text-align: left; color: var(--bianco); text-decoration: none; }

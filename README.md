@@ -105,10 +105,18 @@ Dove il manuale non è chiaro o è in contraddizione, l'app si comporta così:
 - Contano i quattro assi usciti dal proprio mazzo.
 - Chi aiuta segna a mano il Fastidio o la Spocchia indicati dalla carta.
 
+## Licenza
+
+Il codice è di [cellicom](https://linktr.ee/cellicom), con licenza [PolyForm Noncommercial 1.0.0](LICENSE.md): si può usare, modificare e ridistribuire, ma non a scopo commerciale. Chi lo ridistribuisce deve includere la licenza e la riga `Required Notice:` in cima al file.
+
+Se usi C.A.G.O. o parti del suo codice, è gradita una citazione o un ringraziamento con il link a <https://github.com/cellicom/cago>. È una richiesta, non un obbligo ulteriore.
+
+La licenza del codice non copre i contenuti di Green Oaks né le immagini delle carte: vedi i Crediti.
+
 ## Crediti
 
 Green Oaks è un gioco di Roberto de Lula, pubblicato da Fumble srls. Questa app è un aiuto al gioco, creata da [cellicom](https://linktr.ee/cellicom). Parte dei contenuti deriva dall'app companion originale, di cui codice e grafica non sono stati riusati.
 
-I contenuti di Green Oaks sono distribuiti con licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it). L'app li adatta e li amplia: testi originali e aggiunte (le regole e i dati in `data/`) si condividono con la stessa licenza, citando gli autori e non a scopo commerciale. La licenza non copre il codice né le immagini delle carte.
+I contenuti di Green Oaks sono distribuiti con licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it). L'app li adatta e li amplia: testi originali e aggiunte (le regole e i dati in `data/`) si condividono con la stessa licenza, citando gli autori e non a scopo commerciale. Questa licenza non copre il codice né le immagini delle carte.
 
 Le immagini in `img/temi/dal-negro/` riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. L'app non è affiliata a Dal Negro. Le carte Custom e Vintage sono generate con Gemini.

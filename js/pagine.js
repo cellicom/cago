@@ -95,17 +95,15 @@ function evidenzia(radice) {
   }
 }
 
-const senzaAccenti = (testo) => testo.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-
 // Cerca nel testo e nel nome della categoria; con una ricerca le categorie trovate si aprono.
 function filtraDicerie() {
-  const cercato = senzaAccenti($('#cerca-dicerie').value.trim());
+  const cercato = g.senzaAccenti($('#cerca-dicerie').value.trim());
   let totale = 0;
   for (const d of document.querySelectorAll('#pettegolezzi details')) {
-    const tema = senzaAccenti(d.dataset.chiave).includes(cercato);
+    const tema = g.senzaAccenti(d.dataset.chiave).includes(cercato);
     let trovate = 0;
     for (const li of d.querySelectorAll('li')) {
-      li.hidden = !tema && !senzaAccenti(li.textContent).includes(cercato);
+      li.hidden = !tema && !g.senzaAccenti(li.textContent).includes(cercato);
       if (!li.hidden) trovate++;
     }
     d.hidden = !trovate;
@@ -158,7 +156,7 @@ export async function avviaPagine(usa, usaTratti) {
     },
     tema: () => riquadro('Tema casuale', el('p', g.scegli(dati.temi))),
     evento: () => riquadro('Evento casuale', el('p', g.scegli(dati.eventi))),
-    pettegolezzo: () => riquadro('Pettegolezzo', el('p', g.scegli(dati.pettegolezzi.generici))),
+    pettegolezzo: () => riquadro('Pettegolezzo', el('p', g.scegli(Object.values(dati.pettegolezzi).flat()))),
   };
   for (const b of document.querySelectorAll('[data-genera]')) {
     b.addEventListener('click', () => {

@@ -57,6 +57,7 @@
   </header>
 
   <main>
+    <button type="button" id="in-sospeso" class="largo pericolo-pieno" hidden><svg class="icona" aria-hidden="true"><use href="#i-avviso"/></svg>Pennichella in sospeso: risolvila</button>
     <section id="home" hidden>
       <h2 class="solo-lettore">Home</h2>
       <div id="home-vuota" class="card eroe" hidden>
@@ -151,7 +152,6 @@
         </div>
       </form>
 
-      <p id="avviso" role="alert" hidden></p>
       <div class="terzine">
         <button type="button" id="esporta" class="tenue"><svg class="icona" aria-hidden="true"><use href="#i-esporta"/></svg>Esporta</button>
         <label class="bottone tenue"><svg class="icona" aria-hidden="true"><use href="#i-importa"/></svg>Importa <input type="file" id="importa" accept=".json,application/json" class="nascosto"></label>
@@ -368,6 +368,8 @@
     <p>I contenuti di Green Oaks, di Roberto de Lula, pubblicato da <a href="https://fumblegdr.it" rel="noopener">Fumble srls</a>, sono distribuiti con licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" rel="license noopener">CC BY-NC-SA 4.0</a>.</p>
     <p>In questa app i contenuti sono adattati e ampliati. Testi originali e aggiunte si possono condividere e modificare citando gli autori, non a scopo commerciale e con la stessa licenza.</p>
     <p>La licenza non copre le immagini delle carte.</p>
+    <h3>Codice</h3>
+    <p>Il codice dell'app, di cellicom, ha licenza <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" rel="license noopener">PolyForm Noncommercial 1.0.0</a>: si può usare e modificare, non a scopo commerciale. Se lo usi, è gradita una citazione con il link a <a href="https://github.com/cellicom/cago" rel="noopener">github.com/cellicom/cago</a>.</p>
     <h3>Ritratti</h3>
     <p>I volti di esempio sono generati con Gemini e non raffigurano persone reali.</p>
     <form method="dialog"><button><svg class="icona" aria-hidden="true"><use href="#i-chiudi"/></svg>Chiudi</button></form>
@@ -385,11 +387,15 @@
     <h2 id="titolo-pennichella">Pennichella!</h2>
     <p>Estrai una carta. Se non è di briscola, hai dimenticato quasi tutto quello che è accaduto.</p>
     <button type="button" id="estrai-pennichella"><svg class="icona" aria-hidden="true"><use href="#i-prova"/></svg>Estrai la carta</button>
+    <p id="senza-briscola">Il mazzo è stato rimescolato: per estrarre scegli prima la briscola.</p>
+    <button type="button" id="scegli-briscola" class="tenue"><svg class="icona" aria-hidden="true"><use href="#i-prova"/></svg>Scegli la briscola</button>
     <div id="esito-pennichella" aria-live="polite"></div>
     <p>Risolvendo si azzerano Fastidio, Scenata e Scenate fatte.</p>
     <button type="button" id="risolvi"><svg class="icona" aria-hidden="true"><use href="#i-ok"/></svg>Risolta</button>
     <button type="button" id="annulla"><svg class="icona" aria-hidden="true"><use href="#i-chiudi"/></svg>Annulla, ho sbagliato</button>
   </dialog>
+
+  <p id="avviso" role="alert" title="Tocca per chiudere" hidden></p>
 
   <nav aria-label="Principale">
     <a href="#home"><svg class="icona" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>

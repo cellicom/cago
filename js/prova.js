@@ -53,6 +53,7 @@ export function avviaProva(leggiScheda, aggiorna) {
     $('#avviso-briscola').hidden = Boolean(mazzo.briscola);
     for (const id of ['#estrai', '#estrai-senza', '#estrai-pennichella']) $(id).disabled = !mazzo.briscola;
     $('#scenata-subito').disabled = !s.scenata;
+    for (const id of ['#senza-briscola', '#scegli-briscola']) $(id).hidden = Boolean(mazzo.briscola) || Boolean($('#esito-pennichella').firstChild);
   }
 
   function mostra(titolo, ...contenuto) {
@@ -150,9 +151,10 @@ export function avviaProva(leggiScheda, aggiorna) {
     }
     if (e.riestrai) {
       righe.push(bottone('Mi lamento ed estraggo di nuovo', 'prova', (b) => {
-        b.disabled = true;
-        if (mazzo.briscola) estrai(aiuto);
-        else b.after(el('p', 'Prima scegli la briscola.'));
+        if (mazzo.briscola) {
+          b.disabled = true;
+          estrai(aiuto);
+        } else if (!b.nextElementSibling?.matches('.nota')) b.after(el('p', 'Prima scegli la briscola.', 'nota'));
       }));
     }
     if (e.sproloquio) {
@@ -229,6 +231,11 @@ export function avviaProva(leggiScheda, aggiorna) {
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
   menu.addEventListener('focusout', (e) => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false; });
   mostraAiuto();
+
+  $('#scegli-briscola').addEventListener('click', () => {
+    finestra.close();
+    location.hash = '#prova';
+  });
 
   $('#estrai-pennichella').addEventListener('click', () => {
     const { carta, briscole, rimescolato } = estraiCarta();

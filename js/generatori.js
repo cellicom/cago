@@ -38,9 +38,11 @@ export function immagineCarta({ id, nome }) {
 
 export const cartaCasuale = (caso = Math.random) => carta(Math.floor(caso() * 40));
 
+export const senzaAccenti = (testo) => testo.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
 export function cerca(personaggi, testo) {
-  const t = testo.trim().toLowerCase();
+  const t = senzaAccenti(testo.trim());
   if (!t) return personaggi;
   return personaggi.filter((p) =>
-    [`${p.nome} ${p.cognome}`, p.soprannome, p.ex, p.pensione, p.hobby].some((v) => v.toLowerCase().includes(t)));
+    [`${p.nome} ${p.cognome}`, p.soprannome, p.ex, p.pensione, p.hobby].some((v) => senzaAccenti(v).includes(t)));
 }

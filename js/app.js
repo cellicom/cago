@@ -9,6 +9,7 @@ const $ = (selettore) => document.querySelector(selettore);
 const modulo = $('#modulo');
 const pennichella = $('#pennichella');
 let scheda = carica();
+let persistenza = false;
 
 function avvisa(testo) {
   $('#avviso').textContent = testo;
@@ -41,6 +42,7 @@ function disegna() {
   $('#cartella').hidden = senzaAnziano;
   $('#home').classList.toggle('vuota', senzaAnziano);
   $('.riepilogo').hidden = senzaAnziano;
+  $('#in-sospeso').hidden = !regole.inSospeso(scheda);
   $('#fai-scenata').disabled = !scheda.scenata;
   $('#usa-pettegolezzo').disabled = !scheda.pettegolezzo;
   prova.disegna();
@@ -48,6 +50,9 @@ function disegna() {
 
 function aggiorna(nuova, daRisolvere = false) {
   scheda = nuova;
+  // Chiede al browser di non cancellare i dati quando lo spazio scarseggia.
+  if (!persistenza) navigator.storage?.persist?.().catch(() => {});
+  persistenza = true;
   avvisa(salva(scheda) ? '' : 'Salvataggio non riuscito: esporta la scheda per non perderla.');
   disegna();
   if (daRisolvere) prova.apriPennichella();
@@ -74,6 +79,7 @@ for (const gruppo of modulo.querySelectorAll('[data-contatore]')) {
   }
 }
 
+$('#avviso').addEventListener('click', () => avvisa(''));
 modulo.addEventListener('submit', (e) => e.preventDefault());
 modulo.addEventListener('input', ({ target }) => {
   if (!(target.name in VUOTA)) return;
@@ -87,6 +93,7 @@ $('#fai-scenata').addEventListener('click', () => {
 $('#usa-pettegolezzo').addEventListener('click', () => aggiorna(regole.usaPettegolezzo(scheda)));
 $('#risolvi').addEventListener('click', () => { pennichella.close(); aggiorna(regole.risolviPennichella(scheda)); });
 $('#annulla').addEventListener('click', () => pennichella.close());
+$('#in-sospeso').addEventListener('click', () => prova.apriPennichella());
 
 // La foto si riduce prima di salvarla: localStorage tiene pochi MB.
 async function impostaFoto(origine) {

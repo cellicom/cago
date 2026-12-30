@@ -30,6 +30,8 @@ test('cerca filtra per nome e tratti', () => {
   assert.equal(g.cerca(p, '').length, p.length);
   assert.ok(g.cerca(p, 'Marcel Chevalier').length === 1);
   assert.ok(g.cerca(p, 'karaoke').every((x) => JSON.stringify(x).includes('karaoke')));
+  const uno = { nome: 'niccolò', cognome: '', soprannome: '', ex: '', pensione: '', hobby: '' };
+  assert.equal(g.cerca([uno], 'NICCOLO').length, 1);
 });
 
 test('dati completi e rimandi FAQ validi', () => {

@@ -33,3 +33,11 @@ test('pulisci scarta dati non validi', () => {
   const s = pulisci({ nome: 5, fastidio: 99, scenata: 'si', foto: 'http://x/y.png', extra: 1, hobby: 'bocce' });
   assert.deepEqual(s, { ...VUOTA, fastidio: 4, hobby: 'bocce' });
 });
+
+test('la Pennichella resta in sospeso finché non è risolta', () => {
+  const s = { fastidio: 0, scenate: 0, scenata: false };
+  assert.equal(r.inSospeso(s), false);
+  assert.equal(r.inSospeso({ ...s, scenate: 3 }), true);
+  assert.equal(r.inSospeso({ ...s, scenata: true, fastidio: 4 }), true);
+  assert.equal(r.inSospeso(r.risolviPennichella({ ...s, scenate: 3 })), false);
+});

@@ -21,6 +21,9 @@ export function faiScenata(s) {
   return esito({ ...s, scenata: false, scenate }, scenate === SCENATE_MAX);
 }
 
+// Pennichella scattata ma non ancora risolta (finestra annullata o pagina ricaricata).
+export const inSospeso = (s) => s.scenate >= SCENATE_MAX || (s.scenata && s.fastidio >= PIENO);
+
 export const usaPettegolezzo = (s) => ({ ...s, pettegolezzo: false, spocchia: 0 });
 
 export const risolviPennichella = (s) => ({ ...s, fastidio: 0, scenata: false, scenate: 0 });
