@@ -1,5 +1,7 @@
 # C.A.G.O.
 
+<p align="center"><img src="img/icone/icona-192.png" alt="Logo di C.A.G.O." width="160"></p>
+
 **Companion Aggiornato per Green Oaks.** App web da telefono che aiuta a giocare a **Green Oaks**, il gioco di ruolo in cui si interpretano gli anziani di una casa di riposo. Serve il manuale: l'app non lo sostituisce.
 
 ## Cosa fa
