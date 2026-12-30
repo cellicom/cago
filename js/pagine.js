@@ -1,3 +1,4 @@
+import { icona } from './icona.js';
 import * as g from './generatori.js';
 import { VERSIONE } from './versione.js';
 
@@ -29,6 +30,7 @@ function tratti(p) {
 
 function residente(p, usa) {
   const bottone = el('button', 'Usa come mia scheda');
+  bottone.prepend(icona('ok'));
   bottone.type = 'button';
   bottone.addEventListener('click', () => usa({
     nome: g.maiuscole(p.nome), soprannome: g.maiuscole(p.soprannome), cognome: g.maiuscole(p.cognome),
@@ -93,13 +95,34 @@ function evidenzia(radice) {
   }
 }
 
+const senzaAccenti = (testo) => testo.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+// Cerca nel testo e nel nome della categoria; con una ricerca le categorie trovate si aprono.
+function filtraDicerie() {
+  const cercato = senzaAccenti($('#cerca-dicerie').value.trim());
+  let totale = 0;
+  for (const d of document.querySelectorAll('#pettegolezzi details')) {
+    const tema = senzaAccenti(d.dataset.chiave).includes(cercato);
+    let trovate = 0;
+    for (const li of d.querySelectorAll('li')) {
+      li.hidden = !tema && !senzaAccenti(li.textContent).includes(cercato);
+      if (!li.hidden) trovate++;
+    }
+    d.hidden = !trovate;
+    d.open = Boolean(cercato) && trovate > 0;
+    d.querySelector('.quante').textContent = trovate;
+    totale += trovate;
+  }
+  $('#quante-dicerie').textContent = totale === 1 ? '1 diceria' : `${totale} dicerie`;
+}
+
 async function leggi(nome) {
   const risposta = await fetch(`data/${nome}.json`);
   if (!risposta.ok) throw new Error(nome);
   return risposta.json();
 }
 
-export async function avviaPagine(usa) {
+export async function avviaPagine(usa, usaTratti) {
   $('#versione').textContent = VERSIONE;
   $('#apri-about').addEventListener('click', () => $('#about').showModal());
   $('#apri-notifiche').addEventListener('click', () => $('#notifiche').showModal());
@@ -122,7 +145,12 @@ export async function avviaPagine(usa) {
     anziano: () => residente(g.anzianoCasuale(dati.personaggi), usa),
     descrittori: () => {
       const d = dati.descrittori;
-      return riquadro('Descrittori casuali', tratti({ ex: g.scegli(d.ex), pensione: g.scegli(d.pensione), hobby: g.scegli(d.hobby) }));
+      const scelti = { ex: g.scegli(d.ex), pensione: g.scegli(d.pensione), hobby: g.scegli(d.hobby) };
+      const bottone = el('button', 'Usa questi descrittori');
+      bottone.prepend(icona('ok'));
+      bottone.type = 'button';
+      bottone.addEventListener('click', () => usaTratti(scelti));
+      return riquadro('Descrittori casuali', tratti(scelti), bottone);
     },
     carta: () => {
       const carta = g.cartaCasuale();
@@ -157,4 +185,7 @@ export async function avviaPagine(usa) {
   $('#faq').append(...Object.keys(dati.faq).sort().map((k) => voce(k, rispostaFaq(dati.faq[k]))));
   $('#opzionali').append(...Object.entries(dati.opzionali).map(([k, v]) => voce(k, el('p', v))));
   evidenzia($('#regole'));
+
+  $('#cerca-dicerie').addEventListener('input', filtraDicerie);
+  filtraDicerie();
 }

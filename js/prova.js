@@ -1,4 +1,5 @@
 import { conferma } from './conferma.js';
+import { icona } from './icona.js';
 import * as regole from './regole.js';
 import { pesca, nuovoMazzo, assiUsciti, caricaMazzo, salvaMazzo } from './mazzo.js';
 import { scegli, immagineCarta } from './generatori.js';
@@ -12,8 +13,13 @@ function el(tag, testo = '', classe = '') {
   return nodo;
 }
 
-function bottone(testo, azione) {
-  const b = el('button', testo);
+function bottone(testo, nome, azione) {
+  const b = el('button');
+  // La parte tra parentesi va a capo, più piccola.
+  const [azioneTesto, nota] = testo.split(/ (?=\()/);
+  const scritta = el('span', `${azioneTesto} `);
+  if (nota) scritta.append(el('small', nota));
+  b.append(icona(nome), scritta);
   b.type = 'button';
   b.addEventListener('click', () => azione(b));
   return b;
@@ -131,26 +137,26 @@ export function avviaProva(leggiScheda, aggiorna) {
     if (rimescolato) righe.push(el('p', 'Usciti i 4 assi: mazzo rimescolato. Scegli la nuova briscola.'));
 
     if (e.bulla) {
-      righe.push(bottone('Mi bullo (Spocchia +1)', (b) => {
+      righe.push(bottone('Mi bullo (Spocchia +1)', 'stella', (b) => {
         b.disabled = true;
         applica(regole.impostaSpocchia(leggiScheda(), leggiScheda().spocchia + 1));
       }));
     }
     if (e.lamento) {
-      righe.push(bottone('Mi lamento: diventa un successo', (b) => {
+      righe.push(bottone('Mi lamento: diventa un successo', 'voce', (b) => {
         chiudiScelte();
         diventaSuccesso('Successo.');
       }));
     }
     if (e.riestrai) {
-      righe.push(bottone('Mi lamento ed estraggo di nuovo', (b) => {
+      righe.push(bottone('Mi lamento ed estraggo di nuovo', 'prova', (b) => {
         b.disabled = true;
         if (mazzo.briscola) estrai(aiuto);
         else b.after(el('p', 'Prima scegli la briscola.'));
       }));
     }
     if (e.sproloquio) {
-      righe.push(bottone('Tema dello Sproloquio', async (b) => {
+      righe.push(bottone('Tema dello Sproloquio', 'tema', async (b) => {
         b.disabled = true;
         try {
           const temi = await (await fetch('data/temi.json')).json();
@@ -169,7 +175,7 @@ export function avviaProva(leggiScheda, aggiorna) {
 
     // Dopo l'esito: il Fastidio appena preso può aver sbloccato la Scenata.
     if (!e.successo && !e.senzaScenata && leggiScheda().scenata) {
-      $('#esito .riquadro').append(bottone('Fai la Scenata: successo', faiScenata));
+      $('#esito .riquadro').append(bottone('Fai la Scenata: successo', 'evento', faiScenata));
     }
   }
 

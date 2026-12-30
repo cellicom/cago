@@ -40,7 +40,7 @@ Vanno pubblicati `index.html`, `manifest.webmanifest`, `sw.js` e le cartelle `cs
 
 Per installare l'app:
 
-- **Android:** pulsante "Installa l'app" nella Home, oppure il menu del browser.
+- **Android:** pulsante "Installa l'app" in Impostazioni, oppure il menu del browser.
 - **iPhone e iPad:** "Condividi", poi "Aggiungi alla schermata Home".
 
 ## Struttura
@@ -86,4 +86,4 @@ Dove il manuale non è chiaro o è in contraddizione, l'app si comporta così:
 
 Green Oaks è un gioco di Roberto de Lula, pubblicato da Fumble srls. Questa app è un aiuto al gioco, creata da [cellicom](https://linktr.ee/cellicom). Parte dei contenuti deriva dall'app companion originale, di cui codice e grafica non sono stati riusati.
 
-Le immagini `img/carte/carta-*.jpg` riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. La richiesta di autorizzazione è in corso.
+Le immagini `img/carte/carta-*.jpg` riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. L'app non è affiliata a Dal Negro.

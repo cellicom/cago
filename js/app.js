@@ -32,7 +32,7 @@ function disegna() {
   $('#home-spocchia').textContent = `${scheda.spocchia}/${regole.PIENO}`;
   $('#home-scenate').textContent = `${scheda.scenate}/${regole.SCENATE_MAX}`;
   $('#home-stati').textContent = [scheda.scenata && 'Scenata!', scheda.pettegolezzo && 'Pettegolezzo!', scheda.necrologio && 'Necrologio', scheda.sagge && 'Parole Sagge'].filter(Boolean).join(' · ');
-  for (const img of [$('#foto'), $('#avatar-testata'), $('#foto-home')]) {
+  for (const img of [$('#foto'), $('#foto-home')]) {
     img.hidden = !scheda.foto;
     if (scheda.foto) img.src = scheda.foto;
   }
@@ -162,6 +162,7 @@ function naviga() {
     $('#ritorno').textContent = daProva ? '‹ Prova' : '‹ Impostazioni';
   }
   pagina = id;
+  $('#sezione').textContent = { home: 'Home', scheda: 'Scheda', prova: 'Prova', generatori: 'Genera', impostazioni: 'Impostazioni', regole: 'Regole' }[id];
   const voce = id === 'regole' ? $('#ritorno').hash.slice(1) : id;
   for (const a of document.querySelectorAll('nav a')) {
     if (a.hash === `#${voce}`) a.setAttribute('aria-current', 'page');
@@ -176,6 +177,13 @@ async function usaComeScheda(campi, avatar) {
   if (avatar) await impostaFoto(scarica(avatar));
 }
 
+// Cambia solo Ex, pensione e hobby: il resto della scheda resta.
+async function usaDescrittori(campi) {
+  if (!await conferma('Sostituire Ex, pensione e hobby della scheda con questi?')) return;
+  aggiorna({ ...scheda, ...campi });
+  location.hash = '#scheda';
+}
+
 $('#crea-anziano').addEventListener('click', () => {
   $('[name=vista-scheda][data-mostra="2"]').checked = true;
   location.hash = '#scheda';
@@ -188,7 +196,7 @@ $('#genera-anziano').addEventListener('click', () => {
 });
 
 const prova = avviaProva(() => scheda, aggiorna);
-avviaPagine(usaComeScheda);
+avviaPagine(usaComeScheda, usaDescrittori);
 avviaImpostazioni();
 addEventListener('hashchange', naviga);
 naviga();
@@ -196,8 +204,20 @@ disegna();
 
 // Installazione e uso offline (servono HTTPS o localhost).
 navigator.serviceWorker?.register('sw.js').catch(() => {});
+// Il browser non sempre propone l'installazione (iPhone, Firefox...): in quel caso si spiega come fare.
+let proposta = null;
 addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
-  $('#installa').hidden = false;
-  $('#installa').onclick = () => { e.prompt(); $('#installa').hidden = true; };
+  proposta = e;
+  $('#aiuto-installa').hidden = true;
+});
+$('#installa').hidden = matchMedia('(display-mode: standalone)').matches;
+$('#installa').addEventListener('click', () => {
+  if (proposta) {
+    proposta.prompt();
+    proposta = null; // si può usare una volta sola
+    return;
+  }
+  $('#aiuto-installa').textContent = 'Apri il menu del browser e scegli "Installa app" o "Aggiungi a schermata Home". Su iPhone: tasto Condividi, poi "Aggiungi alla schermata Home". Se l\'hai già installata, non serve.';
+  $('#aiuto-installa').hidden = false;
 });

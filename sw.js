@@ -2,7 +2,7 @@
 const CACHE = 'villa-pennichella';
 const FILE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/app.js', 'js/conferma.js', 'js/generatori.js', 'js/impostazioni.js', 'js/mazzo.js', 'js/pagine.js', 'js/prova.js', 'js/regole.js', 'js/stato.js', 'js/versione.js',
+  'js/app.js', 'js/conferma.js', 'js/generatori.js', 'js/icona.js', 'js/impostazioni.js', 'js/mazzo.js', 'js/pagine.js', 'js/prova.js', 'js/regole.js', 'js/stato.js', 'js/versione.js',
   'data/descrittori.json', 'data/eventi.json', 'data/faq.json', 'data/opzionali.json',
   'data/personaggi.json', 'data/pettegolezzi.json', 'data/ricovero.json', 'data/temi.json',
   'img/icone/favicon-32.png', 'img/icone/apple-touch-icon.png', 'img/icone/icona-192.png', 'img/icone/icona-512.png', 'img/icone/maskable-512.png',

@@ -1,3 +1,4 @@
+@charset "utf-8";
 /* Aspetto da app: barra in alto, schede, navigazione in basso. */
 :root {
   --blu: #006d92; --azzurro: #00b6cf; --sfondo: #eef4f6; --bianco: #fff;
@@ -10,9 +11,11 @@
 html { scroll-padding-bottom: var(--alta-barra); }
 body { margin: 0; font-family: system-ui, -apple-system, Roboto, sans-serif; background: var(--sfondo); color: var(--testo); line-height: 1.4; padding-bottom: calc(var(--alta-barra) + 1rem); overscroll-behavior-y: none; }
 header { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 2; background: var(--blu); color: var(--bianco); padding: calc(env(safe-area-inset-top) + .6rem) .9rem .6rem; border-radius: 0 0 var(--raggio) var(--raggio); box-shadow: var(--ombra); }
-h1 { flex: 1; margin: 0; text-align: center; font-size: 1.25rem; letter-spacing: .04em; }
+.marchio { display: flex; align-items: center; gap: .65rem; min-width: 0; color: var(--bianco); text-decoration: none; }
+.marchio img { flex: none; border-radius: .7rem; }
+h1 { margin: 0; font-size: 1.25rem; line-height: 1.2; letter-spacing: .04em; }
+#sezione { display: block; font-size: .8rem; opacity: .9; }
 .tondo { position: relative; flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; min-height: 0; padding: 0; border-radius: 50%; background: #ffffff26; color: var(--bianco); }
-.tondo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .tondo .bollino { position: absolute; top: -.15rem; right: -.15rem; }
 h3 { font-size: 1.05rem; margin: 1.25rem 0 .6rem; }
 main { max-width: 32rem; margin: 0 auto; padding: 1rem; }
@@ -113,8 +116,8 @@ details[open] { padding-bottom: 1rem; }
 details > :last-child { margin-bottom: 0; }
 summary { display: flex; justify-content: space-between; align-items: center; min-height: 3.25rem; font-weight: 700; list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: "›"; font-size: 1.5rem; color: var(--blu); transition: transform .15s; }
-details[open] summary::after { transform: rotate(90deg); }
+summary::after { content: ""; flex: none; width: .55rem; height: .55rem; margin-right: .25rem; border: solid var(--blu); border-width: 0 .2rem .2rem 0; transform: translateY(-20%) rotate(45deg); transition: transform .15s; }
+details[open] summary::after { transform: translateY(20%) rotate(225deg); }
 button.rimando { display: inline; min-height: 0; padding: 0; border-radius: 0; background: none; color: var(--blu); text-decoration: underline; }
 
 /* Foglio dal basso */
@@ -171,7 +174,7 @@ a.riga { align-items: center; gap: .5rem; min-height: 3rem; font-weight: 650; te
 #aiuto-seme { margin: 0; box-shadow: none; border: 3px solid var(--tenue); border-radius: .8rem; }
 #aiuto-seme { position: relative; }
 #aiuto-seme[open] { padding-bottom: 0; }
-#aiuto-seme summary::after { content: "▾"; font-size: 1rem; }
+#aiuto-seme summary::after { content: "\25BE"; width: auto; height: auto; margin: 0; border: 0; color: var(--blu); font-size: 1rem; transform: none; }
 #aiuto-seme[open] summary::after { transform: rotate(180deg); }
 #aiuto-seme > div { position: absolute; z-index: 10; top: calc(100% + .35rem); left: -3px; right: -3px; padding: .35rem; background: var(--bianco); border: 1px solid var(--tenue); border-radius: .8rem; box-shadow: 0 10px 30px #0b2c3840; }
 #aiuto-seme label { display: block; position: relative; margin: 0; cursor: pointer; }
@@ -238,3 +241,16 @@ dt { font-size: .85rem; }
 #pettegolezzi li::before { content: counter(diceria); flex: none; min-width: 1.1rem; color: var(--blu); font-weight: 800; }
 /* Home senza Anziano: il riquadro sta al centro dello schermo. */
 #home.vuota:not([hidden]) { display: flex; flex-direction: column; justify-content: center; min-height: calc(100dvh - 9.5rem - var(--alta-barra)); }
+/* Barre di scorrimento sottili e tonde. Su telefono sono già sovrapposte: qui conta il PC. */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #006d9273; border: 2px solid transparent; border-radius: 999px; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--blu); }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: #006d9273 transparent; }
+}
+#avviso-briscola { display: inline-block; margin-left: .4rem; padding: .2rem .6rem; border-radius: 999px; background: var(--rosso); color: var(--bianco); font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; vertical-align: middle; }
+button > .icona, .bottone > .icona { flex: none; width: 1.2rem; height: 1.2rem; }
+.azioni .largo > .icona { width: 1rem; height: 1rem; }
+#estrai-senza, #aiuta { flex-direction: column; gap: .2rem; padding-inline: .5rem; border-radius: 1.2rem; }
+button small { display: block; font-size: .75rem; font-weight: 600; opacity: .9; }

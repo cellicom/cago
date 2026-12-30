@@ -31,15 +31,25 @@
     <symbol id="i-esporta" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="i-importa" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="i-nuova" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 11v6M9 14h6"/></symbol>
+    <symbol id="i-piu" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+    <symbol id="i-chiudi" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-su" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-annulla" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="i-mescola" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+    <symbol id="i-cestino" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-cartella" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-avviso" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-aiuto" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M18 8v6M15 11h6"/></symbol>
+    <symbol id="i-stella" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
     <symbol id="i-ingranaggio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.2 9.9L21.9 10.4L21.9 13.6L19.2 14.1L18.6 15.6L20.1 17.9L17.9 20.1L15.6 18.6L14.1 19.2L13.6 21.9L10.4 21.9L9.9 19.2L8.4 18.6L6.1 20.1L3.9 17.9L5.4 15.6L4.8 14.1L2.1 13.6L2.1 10.4L4.8 9.9L5.4 8.4L3.9 6.1L6.1 3.9L8.4 5.4L9.9 4.8L10.4 2.1L13.6 2.1L14.1 4.8L15.6 5.4L17.9 3.9L20.1 6.1L18.6 8.4z"/></symbol>
   </svg>
 
   <header>
-    <a href="#scheda" class="tondo" aria-label="Vai alla scheda">
-      <svg class="icona" aria-hidden="true"><use href="#i-scheda"/></svg>
-      <img id="avatar-testata" alt="" hidden>
+    <a href="#home" class="marchio">
+      <img src="img/icone/icona-192.png?v=2" alt="" width="44" height="44">
+      <div><h1>C.A.G.O.</h1><span id="sezione">Home</span></div>
     </a>
-    <h1>C.A.G.O.</h1>
     <button type="button" id="apri-notifiche" class="tondo" aria-label="Notifiche: 2" aria-haspopup="dialog">
       <svg class="icona" aria-hidden="true"><use href="#i-campana"/></svg>
       <span class="bollino" aria-hidden="true">2</span>
@@ -51,8 +61,8 @@
       <h2 class="solo-lettore">Home</h2>
       <div id="home-vuota" class="card eroe" hidden>
         <p class="etichetta">Non hai ancora un Anziano</p>
-        <button type="button" id="crea-anziano">Crea il tuo Anziano</button>
-        <button type="button" id="genera-anziano">Generane uno</button>
+        <button type="button" id="crea-anziano"><svg class="icona" aria-hidden="true"><use href="#i-piu"/></svg>Crea il tuo Anziano</button>
+        <button type="button" id="genera-anziano"><svg class="icona" aria-hidden="true"><use href="#i-genera"/></svg>Generane uno</button>
       </div>
       <a class="card eroe riepilogo" href="#scheda">
         <span class="chi">
@@ -82,8 +92,6 @@
         <div class="card"><dt>Ricette del medico</dt><dd data-cartella="ricette"></dd></div>
       </dl>
       </div>
-
-      <button type="button" id="installa" class="largo" hidden>Installa l'app</button>
     </section>
 
     <section id="scheda" hidden>
@@ -113,12 +121,12 @@
         <fieldset class="card" data-contatore="fastidio">
           <legend>Fastidio</legend>
           <span class="caselle"></span>
-          <div class="azioni"><label class="interruttore">Scenata!<input type="checkbox" role="switch" name="scenata"></label><button type="button" id="fai-scenata" class="largo tenue">Fai la Scenata</button></div>
+          <div class="azioni"><label class="interruttore">Scenata!<input type="checkbox" role="switch" name="scenata"></label><button type="button" id="fai-scenata" class="largo tenue"><svg class="icona" aria-hidden="true"><use href="#i-evento"/></svg>Fai la Scenata</button></div>
         </fieldset>
         <fieldset class="card" data-contatore="spocchia">
           <legend>Spocchia</legend>
           <span class="caselle"></span>
-          <div class="azioni"><label class="interruttore">Pettegolezzo!<input type="checkbox" role="switch" name="pettegolezzo"></label><button type="button" id="usa-pettegolezzo" class="largo tenue">Usa il Pettegolezzo</button></div>
+          <div class="azioni"><label class="interruttore">Pettegolezzo!<input type="checkbox" role="switch" name="pettegolezzo"></label><button type="button" id="usa-pettegolezzo" class="largo tenue"><svg class="icona" aria-hidden="true"><use href="#i-voce"/></svg>Usa il Pettegolezzo</button></div>
         </fieldset>
         <fieldset class="card" data-contatore="scenate">
           <legend>Scenate</legend>
@@ -155,7 +163,7 @@
       <h2 class="solo-lettore">Prova</h2>
       <a class="aiuto-regole" href="#regole" aria-label="Regole" title="Regole">?</a>
       <fieldset id="briscola" class="card">
-        <legend>Briscola</legend>
+        <legend>Briscola <span id="avviso-briscola" role="status">⚠ Scegli il seme</span></legend>
         <div class="semi">
           <label class="seme"><input type="radio" name="briscola" value="denari"><span><img src="img/semi/seme-denari.png" alt="Denari" width="56" height="56"></span></label>
           <label class="seme"><input type="radio" name="briscola" value="coppe"><span><img src="img/semi/seme-coppe.png" alt="Coppe" width="56" height="56"></span></label>
@@ -180,17 +188,16 @@
         <div class="card"><dt>Fastidio</dt><dd id="stato-fastidio"></dd></div>
         <div class="card"><dt>Spocchia</dt><dd id="stato-spocchia"></dd></div>
       </dl>
-      <p id="avviso-briscola" class="nota">Scegli la briscola.</p>
-      <button type="button" id="estrai" class="gigante">Estrai con Descrittore</button>
+      <button type="button" id="estrai" class="gigante"><svg class="icona" aria-hidden="true"><use href="#i-prova"/></svg>Estrai con Descrittore</button>
       <div class="griglia">
-        <button type="button" id="estrai-senza" class="tenue">Estrai senza (Fastidio +2)</button>
-        <button type="button" id="aiuta" class="tenue">Aiuto un altro (Fastidio +1)</button>
+        <button type="button" id="estrai-senza" class="tenue"><svg class="icona" aria-hidden="true"><use href="#i-avviso"/></svg><span>Estrai senza <small>(Fastidio +2)</small></span></button>
+        <button type="button" id="aiuta" class="tenue"><svg class="icona" aria-hidden="true"><use href="#i-aiuto"/></svg><span>Aiuto un altro <small>(Fastidio +1)</small></span></button>
       </div>
-      <button type="button" id="scenata-subito" class="largo tenue">Scenata: successo automatico</button>
+      <button type="button" id="scenata-subito" class="largo tenue"><svg class="icona" aria-hidden="true"><use href="#i-evento"/></svg>Scenata: successo automatico</button>
       <div id="esito" aria-live="polite"></div>
-      <button type="button" id="nuova-prova" class="largo" hidden>↑ Nuova prova</button>
-      <button type="button" id="annulla-prova" class="largo tenue" hidden>↶ Annulla l'ultima prova</button>
-      <button type="button" id="rimescola" class="largo testo pericolo">Rimescola il mazzo</button>
+      <button type="button" id="nuova-prova" class="largo" hidden><svg class="icona" aria-hidden="true"><use href="#i-su"/></svg>Nuova prova</button>
+      <button type="button" id="annulla-prova" class="largo tenue" hidden><svg class="icona" aria-hidden="true"><use href="#i-annulla"/></svg>Annulla l'ultima prova</button>
+      <button type="button" id="rimescola" class="largo testo pericolo"><svg class="icona" aria-hidden="true"><use href="#i-mescola"/></svg>Rimescola il mazzo</button>
     </section>
 
     <section id="generatori" hidden>
@@ -221,6 +228,8 @@
       </div>
 
       <div data-vista="3">
+        <label>Cerca nelle dicerie <input type="search" id="cerca-dicerie"></label>
+        <p id="quante-dicerie" class="nota" aria-live="polite"></p>
         <div id="pettegolezzi"></div>
       </div>
     </section>
@@ -240,7 +249,9 @@
         <label class="interruttore">Mantieni lo schermo acceso<input type="checkbox" role="switch" id="schermo"></label>
         <p id="avviso-schermo" class="nota" role="status"></p>
       </div>
-      <button type="button" id="cancella-tutto" class="largo pericolo-pieno">Cancella tutti i dati</button>
+      <button type="button" id="installa" class="largo"><svg class="icona" aria-hidden="true"><use href="#i-importa"/></svg>Installa l'app</button>
+      <p id="aiuto-installa" class="nota" role="status" hidden></p>
+      <button type="button" id="cancella-tutto" class="largo pericolo-pieno"><svg class="icona" aria-hidden="true"><use href="#i-cestino"/></svg>Cancella tutti i dati</button>
     </section>
 
     <section id="regole" hidden>
@@ -296,9 +307,9 @@
 
   <dialog id="avatar" aria-labelledby="titolo-avatar">
     <h2 id="titolo-avatar">Foto dell'Anziano</h2>
-    <button type="button" id="da-file">Carica da file</button>
-    <button type="button" id="da-esempi" class="tenue">Scegli da esempi</button>
-    <form method="dialog"><button class="testo">Annulla</button></form>
+    <button type="button" id="da-file"><svg class="icona" aria-hidden="true"><use href="#i-cartella"/></svg>Carica da file</button>
+    <button type="button" id="da-esempi" class="tenue"><svg class="icona" aria-hidden="true"><use href="#i-scheda"/></svg>Scegli da esempi</button>
+    <form method="dialog"><button class="testo"><svg class="icona" aria-hidden="true"><use href="#i-chiudi"/></svg>Annulla</button></form>
   </dialog>
 
   <dialog id="esempi" aria-labelledby="titolo-esempi">
@@ -317,13 +328,13 @@
       <button type="button" data-avatar="11"><img src="img/avatar/avatar-11.jpg" alt="Anziana 5" width="400" height="400" loading="lazy"></button>
       <button type="button" data-avatar="12"><img src="img/avatar/avatar-12.jpg" alt="Anziana 6" width="400" height="400" loading="lazy"></button>
     </div>
-    <form method="dialog"><button class="testo">Annulla</button></form>
+    <form method="dialog"><button class="testo"><svg class="icona" aria-hidden="true"><use href="#i-chiudi"/></svg>Annulla</button></form>
   </dialog>
 
   <dialog id="notifiche" aria-labelledby="titolo-notifiche">
     <h2 id="titolo-notifiche">Notifiche</h2>
     <p>Sono mesi che provi a rimuovere quelle 2 notifiche. Non ci riuscirai questa volta. Il tuo Fastidio aumenta di 1.</p>
-    <form method="dialog"><button>Chiudi</button></form>
+    <form method="dialog"><button><svg class="icona" aria-hidden="true"><use href="#i-chiudi"/></svg>Chiudi</button></form>
   </dialog>
 
   <dialog id="about" aria-labelledby="titolo-about">
@@ -335,36 +346,36 @@
     <p>Un aiuto da tenere al tavolo: scheda dell'Anziano, mazzo e prove, generatori casuali e regole. Funziona anche offline e i dati restano sul tuo dispositivo.</p>
     <p><b>Green Oaks</b> è un gioco di ruolo di Roberto de Lula, pubblicato da Fumble srls (2021): <a href="https://fumblegdr.it" target="_blank" rel="noopener">fumblegdr.it</a></p>
     <p>created with <span class="cuore" role="img" aria-label="love">&#9829;</span> by <a href="https://linktr.ee/cellicom" target="_blank" rel="noopener">cellicom</a></p>
-    <form method="dialog"><button>Chiudi</button></form>
+    <form method="dialog"><button><svg class="icona" aria-hidden="true"><use href="#i-chiudi"/></svg>Chiudi</button></form>
   </dialog>
 
   <dialog id="licenze" aria-labelledby="titolo-licenze">
     <h2 id="titolo-licenze">Licenze</h2>
     <h3>Carte siciliane</h3>
-    <p>Le immagini delle carte riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. L'app non è affiliata a Dal Negro né approvata. La richiesta di autorizzazione è in corso.</p>
+    <p>Le immagini delle carte riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. L'app non è affiliata a Dal Negro.</p>
     <h3>Gioco</h3>
     <p>Green Oaks e i suoi contenuti appartengono a Roberto de Lula e Fumble srls. L'app è un aiuto al gioco.</p>
     <h3>Ritratti</h3>
     <p>I volti di esempio sono generati con Gemini e non raffigurano persone reali.</p>
-    <form method="dialog"><button>Chiudi</button></form>
+    <form method="dialog"><button><svg class="icona" aria-hidden="true"><use href="#i-chiudi"/></svg>Chiudi</button></form>
   </dialog>
 
   <dialog id="conferma" role="alertdialog" aria-labelledby="testo-conferma">
     <p id="testo-conferma"></p>
     <form method="dialog" class="scelte">
-      <button value="si" class="si">Sì</button>
-      <button value="no" class="no" autofocus>No</button>
+      <button value="si" class="si"><svg class="icona" aria-hidden="true"><use href="#i-ok"/></svg>Sì</button>
+      <button value="no" class="no" autofocus><svg class="icona" aria-hidden="true"><use href="#i-chiudi"/></svg>No</button>
     </form>
   </dialog>
 
   <dialog id="pennichella" aria-labelledby="titolo-pennichella">
     <h2 id="titolo-pennichella">Pennichella!</h2>
     <p>Estrai una carta. Se non è di briscola, hai dimenticato quasi tutto quello che è accaduto.</p>
-    <button type="button" id="estrai-pennichella">Estrai la carta</button>
+    <button type="button" id="estrai-pennichella"><svg class="icona" aria-hidden="true"><use href="#i-prova"/></svg>Estrai la carta</button>
     <div id="esito-pennichella" aria-live="polite"></div>
     <p>Risolvendo si azzerano Fastidio, Scenata e Scenate fatte.</p>
-    <button type="button" id="risolvi">Risolta</button>
-    <button type="button" id="annulla">Annulla, ho sbagliato</button>
+    <button type="button" id="risolvi"><svg class="icona" aria-hidden="true"><use href="#i-ok"/></svg>Risolta</button>
+    <button type="button" id="annulla"><svg class="icona" aria-hidden="true"><use href="#i-chiudi"/></svg>Annulla, ho sbagliato</button>
   </dialog>
 
   <nav aria-label="Principale">
