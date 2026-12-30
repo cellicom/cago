@@ -7,6 +7,7 @@
 ## Cosa fa
 
 - **Home:** riepilogo dell'Anziano (tocca per aprire la scheda) e cartella clinica casuale. Senza scheda, propone di crearne o generarne uno.
+- **Frontespizio:** in Prova e Genera, un riquadro fisso in alto mostra l'Anziano (foto, nome, Ex, pensione, hobby e contatori) e apre la scheda.
 - **Scheda:** in tre sezioni (Stato, Anagrafica, Note): Fastidio, Spocchia, Scenate, Necrologio, Parole Sagge, Ex, pensione, hobby e note. La foto si carica dal dispositivo o si sceglie tra 12 ritratti. Si salva da sola e si può esportare, importare o ricominciare.
 - **Prova:** mazzo personale da 40 carte, briscola scelta a mano, seme in più quando qualcuno aiuta. Estrazione con o senza Descrittore, Scenata, lamento, Sproloquio e Pennichella. Gli esiti si applicano alla scheda e l'ultima prova si può annullare.
 - **Genera:** anziano, descrittori, carta, tema, evento e pettegolezzo casuali; elenco dei residenti e raccolta di dicerie, entrambi con ricerca. Anziani e descrittori generati si possono copiare sulla scheda.

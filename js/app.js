@@ -27,17 +27,17 @@ function disegna() {
     gruppo.querySelectorAll('.caselle input').forEach((c, i) => { c.checked = i < scheda[gruppo.dataset.contatore]; });
   }
   const nome = [scheda.nome, scheda.soprannome && `"${scheda.soprannome}"`, scheda.cognome].filter(Boolean).join(' ') || 'Nuovo Anziano';
-  $('#riepilogo-nome').textContent = $('#home-nome').textContent = nome;
+  $('#riepilogo-nome').textContent = $('#home-nome').textContent = $('#fronte-nome').textContent = nome;
   for (const el of document.querySelectorAll('[data-tratto]')) el.textContent = scheda[el.dataset.tratto] || '—';
-  $('#home-fastidio').textContent = `${scheda.fastidio}/${regole.PIENO}`;
-  $('#home-spocchia').textContent = `${scheda.spocchia}/${regole.PIENO}`;
-  $('#home-scenate').textContent = `${scheda.scenate}/${regole.SCENATE_MAX}`;
+  $('#home-fastidio').textContent = $('#fronte-fastidio').textContent = `${scheda.fastidio}/${regole.PIENO}`;
+  $('#home-spocchia').textContent = $('#fronte-spocchia').textContent = `${scheda.spocchia}/${regole.PIENO}`;
+  $('#home-scenate').textContent = $('#fronte-scenate').textContent = `${scheda.scenate}/${regole.SCENATE_MAX}`;
   $('#home-stati').textContent = [scheda.scenata && 'Scenata!', scheda.pettegolezzo && 'Pettegolezzo!', scheda.necrologio && 'Necrologio', scheda.sagge && 'Parole Sagge'].filter(Boolean).join(' · ');
-  for (const img of [$('#foto'), $('#foto-home')]) {
+  for (const img of [$('#foto'), $('#foto-home'), $('#foto-fronte')]) {
     img.hidden = !scheda.foto;
     if (scheda.foto) img.src = scheda.foto;
   }
-  const senzaAnziano = ['nome', 'soprannome', 'cognome', 'ex', 'pensione', 'hobby'].every((k) => !scheda[k]);
+  const senzaAnziano = vuoto();
   $('#home-vuota').hidden = !senzaAnziano;
   $('#cartella').hidden = senzaAnziano;
   $('#home').classList.toggle('vuota', senzaAnziano);
@@ -45,7 +45,15 @@ function disegna() {
   $('#in-sospeso').hidden = !regole.inSospeso(scheda);
   $('#fai-scenata').disabled = !scheda.scenata;
   $('#usa-pettegolezzo').disabled = !scheda.pettegolezzo;
+  mostraFrontespizio();
   prova.disegna();
+}
+
+const vuoto = () => ['nome', 'soprannome', 'cognome', 'ex', 'pensione', 'hobby'].every((k) => !scheda[k]);
+
+// In alto, fisso, dove serve avere l'Anziano sott'occhio.
+function mostraFrontespizio() {
+  $('#frontespizio').hidden = !['prova', 'generatori'].includes(pagina) || (pagina === 'generatori' && vuoto());
 }
 
 function aggiorna(nuova, daRisolvere = false) {
@@ -169,6 +177,8 @@ function naviga() {
     $('#ritorno').textContent = daProva ? '‹ Prova' : '‹ Impostazioni';
   }
   pagina = id;
+  mostraFrontespizio();
+  $('#aiuto-regole').hidden = id !== 'prova';
   $('#sezione').textContent = { home: 'Home', scheda: 'Scheda', prova: 'Prova', generatori: 'Genera', impostazioni: 'Impostazioni', regole: 'Regole' }[id];
   const voce = id === 'regole' ? $('#ritorno').hash.slice(1) : id;
   for (const a of document.querySelectorAll('nav a')) {

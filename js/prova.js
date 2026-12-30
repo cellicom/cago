@@ -48,8 +48,6 @@ export function avviaProva(leggiScheda, aggiorna) {
     for (const r of document.querySelectorAll('[name=briscola]')) r.checked = r.value === mazzo.briscola;
     $('#stato-carte').textContent = mazzo.carte.length;
     $('#stato-assi').textContent = `${assiUsciti(mazzo)}/4`;
-    $('#stato-fastidio').textContent = `${s.fastidio}/4`;
-    $('#stato-spocchia').textContent = `${s.spocchia}/4`;
     $('#avviso-briscola').hidden = Boolean(mazzo.briscola);
     for (const id of ['#estrai', '#estrai-senza', '#estrai-pennichella']) $(id).disabled = !mazzo.briscola;
     $('#scenata-subito').disabled = !s.scenata;

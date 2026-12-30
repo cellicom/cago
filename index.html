@@ -50,10 +50,25 @@
       <img src="img/icone/icona-192.png?v=2" alt="" width="44" height="44">
       <div><h1>C.A.G.O.</h1><span id="sezione">Home</span></div>
     </a>
+    <a id="aiuto-regole" class="aiuto-regole" href="#regole" aria-label="Regole" title="Regole" hidden>?</a>
     <button type="button" id="apri-notifiche" class="tondo" aria-label="Notifiche: 2" aria-haspopup="dialog">
       <svg class="icona" aria-hidden="true"><use href="#i-campana"/></svg>
       <span class="bollino" aria-hidden="true">2</span>
     </button>
+    <a id="frontespizio" href="#scheda" hidden>
+      <img id="foto-fronte" alt="" width="40" height="40" hidden>
+      <strong id="fronte-nome"></strong>
+      <span class="fronte-punti">
+        <span>Fastidio <b id="fronte-fastidio"></b></span>
+        <span>Spocchia <b id="fronte-spocchia"></b></span>
+        <span>Scenate <b id="fronte-scenate"></b></span>
+      </span>
+      <span class="fronte-tratti">
+        <span><small>Ex</small><span data-tratto="ex"></span></span>
+        <span><small>Pensione</small><span data-tratto="pensione"></span></span>
+        <span><small>Hobby</small><span data-tratto="hobby"></span></span>
+      </span>
+    </a>
   </header>
 
   <main>
@@ -161,7 +176,6 @@
 
     <section id="prova" hidden>
       <h2 class="solo-lettore">Prova</h2>
-      <a class="aiuto-regole" href="#regole" aria-label="Regole" title="Regole">?</a>
       <fieldset id="briscola" class="card">
         <legend>Briscola <span id="avviso-briscola" role="status">⚠ Scegli il seme</span></legend>
         <div class="semi">
@@ -183,10 +197,8 @@
         </details>
       </fieldset>
       <dl class="stato">
-        <div class="card"><dt>Carte</dt><dd id="stato-carte"></dd></div>
-        <div class="card"><dt>Assi</dt><dd id="stato-assi"></dd></div>
-        <div class="card"><dt>Fastidio</dt><dd id="stato-fastidio"></dd></div>
-        <div class="card"><dt>Spocchia</dt><dd id="stato-spocchia"></dd></div>
+        <div class="card"><dt>Carte nel mazzo</dt><dd id="stato-carte"></dd></div>
+        <div class="card"><dt>Assi usciti</dt><dd id="stato-assi"></dd></div>
       </dl>
       <button type="button" id="estrai" class="gigante"><svg class="icona" aria-hidden="true"><use href="#i-prova"/></svg>Estrai con Descrittore</button>
       <div class="griglia">
